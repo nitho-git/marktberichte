@@ -1,0 +1,3544 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wochenbericht KW 48/2026</title>
+<style>
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #f0efe9;
+  --text: #1c1b18;
+  --muted: #6b6960;
+  --border: #e3e1d8;
+  --up: #1f8a4c;
+  --up-soft: #e3f3e9;
+  --down: #c2410c;
+  --down-soft: #fbe9df;
+  --series-1: #2557d6;
+  --series-2: #d4a017;
+  --series-3: #8a8676;
+  --shadow: 0 1px 2px rgba(28, 27, 24, .04), 0 4px 16px rgba(28, 27, 24, .05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121211;
+    --surface: #1c1c1a;
+    --surface-2: #252522;
+    --text: #edebe4;
+    --muted: #9a978c;
+    --border: #2f2e2a;
+    --up: #4ccf83;
+    --up-soft: #173324;
+    --down: #ff8a5c;
+    --down-soft: #3a2117;
+    --series-1: #7aa2ff;
+    --series-2: #e8bd4a;
+    --series-3: #8d8a7e;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121211; --surface: #1c1c1a; --surface-2: #252522; --text: #edebe4;
+  --muted: #9a978c; --border: #2f2e2a; --up: #4ccf83; --up-soft: #173324;
+  --down: #ff8a5c; --down-soft: #3a2117; --series-1: #7aa2ff; --series-2: #e8bd4a;
+  --series-3: #8d8a7e; --shadow: none; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px 48px; }
+header.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+header.top h1 { margin: 0; font-size: 28px; letter-spacing: -.02em; }
+header.top .meta { color: var(--muted); font-size: 13px; }
+header.top a { color: var(--muted); text-decoration: none; font-size: 13px; }
+header.top a:hover { color: var(--text); }
+h2, h3 { margin: 0; letter-spacing: -.01em; }
+h3 { font-size: 15px; margin-bottom: 12px; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+section { margin-bottom: 16px; }
+
+.hero { display: flex; gap: 20px; align-items: center; border-left: 5px solid; }
+.hero.bull { border-left-color: var(--up); }
+.hero.bear { border-left-color: var(--down); }
+.hero-badge { font-size: 52px; line-height: 1; width: 84px; height: 84px; flex: none; display: grid; place-items: center; border-radius: 50%; }
+.hero.bull .hero-badge { background: var(--up-soft); }
+.hero.bear .hero-badge { background: var(--down-soft); }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.hero-title { font-size: 34px; margin: 2px 0 6px; }
+.hero.bull .hero-title { color: var(--up); }
+.hero.bear .hero-title { color: var(--down); }
+.hero-text { margin: 0; max-width: 62ch; }
+
+.up { color: var(--up); }
+.down { color: var(--down); }
+.flat { color: var(--muted); }
+
+.card-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 16px; height: 0; border-top: 2px solid; }
+.sw.px { border-color: var(--series-1); }
+.sw.s50 { border-color: var(--series-2); }
+.sw.s200 { border-color: var(--series-3); border-top-style: dashed; }
+
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.chart .axis { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+.chart .tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart .line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.chart .px { stroke: var(--series-1); stroke-width: 2; }
+.chart .s50 { stroke: var(--series-2); stroke-width: 1.5; }
+.chart .s200 { stroke: var(--series-3); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart .dot { fill: var(--series-1); stroke: var(--surface); stroke-width: 2; }
+.chart .wk-up { stroke: var(--up); stroke-width: 2; }
+.chart .wk-down { stroke: var(--down); stroke-width: 2; }
+.chart .dot.wk-up { fill: var(--up); stroke: var(--surface); }
+.chart .dot.wk-down { fill: var(--down); stroke: var(--surface); }
+.chart .base { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; opacity: .7; }
+.idx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.idx-grid > .card { min-width: 0; margin: 0; }
+.idx-card h3 { margin-bottom: 0; }
+.index-block { margin-bottom: 8px; }
+.index-title { font-size: 17px; margin: 24px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.section-head + .index-block .index-title { margin-top: 8px; }
+.idx-card .card-head { margin-bottom: 8px; }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid2 > .card { min-width: 0; }
+.pill { flex: none; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.pill.up { background: var(--up-soft); color: var(--up); }
+.pill.down { background: var(--down-soft); color: var(--down); }
+.muted { color: var(--muted); font-size: 13px; margin: 0; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-weight: 500; color: var(--muted); font-size: 12px; border-bottom: 1px solid var(--border); padding: 6px 4px; }
+td { padding: 7px 4px; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Reiter */
+.tabs { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; margin: 0 -16px 20px;
+  padding: 8px 16px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; padding: 8px 14px; border-radius: 9px; color: var(--muted); text-decoration: none; font-weight: 550; font-size: 14px; white-space: nowrap; }
+.tab:hover { color: var(--text); background: var(--surface-2); }
+.tab[aria-selected="true"] { color: var(--text); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border), var(--shadow); }
+.tab-panel > section:first-child .section-head, .tab-panel > .section-head:first-child { margin-top: 4px; }
+[hidden] { display: none !important; }
+
+/* RSI-Ranglisten */
+.section-head { margin: 28px 0 12px; }
+.section-head h2 { font-size: 20px; }
+.section-head .muted { margin-top: 4px; max-width: 75ch; }
+.rsi-card h3 { margin-bottom: 8px; }
+.rsi-table { table-layout: fixed; }
+.rsi-table th:nth-child(1), .rsi-table td.rk { width: 26px; }
+.rsi-table th:nth-child(2), .rsi-table td.mvc { width: 52px; }
+.rsi-table th:nth-child(4) { width: 92px; }
+.rsi-table th:nth-child(5) { width: 66px; }
+.rsi-table td { padding: 6px 4px; }
+.rk { color: var(--muted); font-variant-numeric: tabular-nums; }
+.stock { overflow: hidden; }
+.stock b { display: block; font-weight: 650; }
+.stock span { display: block; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mv { display: inline-block; min-width: 38px; text-align: center; font-size: 11px; font-weight: 650; padding: 1px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.mv.up { background: var(--up-soft); color: var(--up); }
+.mv.down { background: var(--down-soft); color: var(--down); }
+.mv.flat { background: var(--surface-2); color: var(--muted); }
+.mv.new { background: var(--surface-2); color: var(--series-1); }
+.rsi { position: relative; font-weight: 600; }
+.rsi .bar { position: absolute; left: 4px; right: 44px; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+.rsi .bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); background: var(--series-1); border-radius: 2px; }
+.rsi.hot { color: var(--down); }
+.rsi.hot .bar::after { background: var(--down); }
+
+.filter { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 6px; background: var(--surface-2);
+  color: var(--muted); font-size: 11px; font-weight: 500; vertical-align: 2px; }
+.footnote { margin: -6px 0 16px; font-size: 12px; }
+
+/* Selling Climax */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); min-width: 0; }
+.tile-label { font-size: 12px; color: var(--muted); }
+.tile-value { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tile-sub { font-size: 12px; color: var(--muted); }
+.climax-card { margin-bottom: 16px; }
+.table-scroll { overflow-x: auto; margin: 0 -4px; }
+.climax-table { min-width: 800px; }
+.climax-table th:first-child { width: 30%; }
+.climax-table td { padding: 7px 6px; white-space: nowrap; }
+.climax-table td.stock { white-space: normal; max-width: 240px; }
+.vol { display: inline-block; padding: 1px 7px; border-radius: 6px; background: var(--surface-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.vol.hot { background: var(--down-soft); color: var(--down); }
+.more { margin-top: 10px; }
+.more summary { cursor: pointer; color: var(--series-1); font-size: 13px; font-weight: 550; padding: 6px 0; }
+.empty { padding: 6px 0 2px; }
+
+/* Chance/Risiko */
+.bt-table td:first-child { white-space: normal; }
+.base-row td { border-top: 2px solid var(--border); color: var(--muted); }
+.hl-cr-table th:first-child, .hl-cr-table .rk { width: 48px; }
+.hl-cr-table th:nth-child(2) { width: 20%; }
+.footnote-in { margin-top: 10px; font-size: 12px; }
+.sigs { white-space: normal !important; max-width: 200px; }
+.sigs .pill { display: inline-block; margin: 1px 4px 1px 0; font-size: 10.5px; padding: 1px 7px; }
+.pill.sig-ma, .pill.sig-pc { background: var(--up-soft); color: var(--up); }
+.pill.sig-smi { background: color-mix(in srgb, var(--series-1) 14%, transparent); color: var(--series-1); }
+.pill.sig-sc { background: var(--down-soft); color: var(--down); }
+
+/* Highlights */
+.pill.sc { background: var(--down-soft); color: var(--down); margin-left: 6px; vertical-align: 1px; font-size: 10.5px; padding: 1px 7px; }
+.sc-row td { background: color-mix(in srgb, var(--down-soft) 45%, transparent); }
+.sc-card { border-left: 4px solid var(--down); }
+.pill.pc, .pill.smi { margin-left: 6px; vertical-align: 1px; font-size: 10.5px; padding: 1px 7px; }
+.pill.pc { background: var(--up-soft); color: var(--up); }
+.pill.smi { background: color-mix(in srgb, var(--series-1) 14%, transparent); color: var(--series-1); }
+.pc-row td { background: color-mix(in srgb, var(--up-soft) 55%, transparent); }
+.pc-card { border-left: 4px solid var(--up); }
+.stock .pill { display: inline-block; width: auto; overflow: visible; white-space: nowrap; font-size: 10.5px; margin-top: 0; }
+.hl-table th:first-child, .hl-table .rk { width: 48px; }
+.hl-table th:nth-child(2) { width: 21%; }
+.hl-table th:last-child, .hl-table td:last-child { padding-right: 10px; }
+.hl-table th { white-space: nowrap; }
+.score { position: relative; font-weight: 650; min-width: 72px; }
+.score .bar { position: absolute; left: 6px; right: 34px; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+.score .bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); background: var(--series-1); border-radius: 2px; }
+
+.notice { background: var(--down-soft); color: var(--down); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; }
+footer { color: var(--muted); font-size: 12px; margin-top: 28px; line-height: 1.6; }
+footer details summary { cursor: pointer; }
+
+/* Übersicht */
+.report-list { display: grid; gap: 8px; }
+.report-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: inherit; text-decoration: none; box-shadow: var(--shadow); }
+.report-row:hover { border-color: var(--series-1); }
+.report-row.latest { border-left: 4px solid var(--series-1); }
+.rr-date { font-weight: 600; }
+.rr-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 720px) {
+  .wrap { padding-top: 20px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; align-items: flex-start; }
+  .hero-title { font-size: 28px; }
+  .rsi .bar { display: none; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tabs { gap: 2px; position: static; }
+  .tab { padding: 7px 8px; font-size: 13px; letter-spacing: -.01em; }
+  .rsi-table th:nth-child(4) { width: 46px; }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Marktbericht · KW 48/2026</div>
+      <h1>Wochenbericht</h1>
+      <div class="meta">28. November 2026 · Daten bis Handelsschluss 27.11.2026</div>
+    </div>
+    <a href="index.html">← Alle Berichte</a>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Berichtsteile"><a class="tab" role="tab" href="#market">Market</a><a class="tab" role="tab" href="#rsi">Relative Strength Index</a><a class="tab" role="tab" href="#selling-climax">Selling Climax</a><a class="tab" role="tab" href="#moving-average">Moving Average</a><a class="tab" role="tab" href="#smi">Stochastic Momentum Index</a><a class="tab" role="tab" href="#chance-risk">Chance/Risiko</a><a class="tab" role="tab" href="#highlights">Highlights</a></nav>
+
+  
+  <div class="tab-panel" id="market" role="tabpanel">
+<section>
+  <div class="section-head">
+    <h2>Kursverlauf dieser Woche</h2>
+    <p class="muted">Kurse alle 30 Minuten, gestrichelt der Schluss der Vorwoche.</p>
+  </div>
+  <div class="idx-grid">
+<div class="card idx-card">
+  <div class="card-head"><h3>S&amp;P 500</h3><span class='muted'>7.297,49 · <b class='up'>+5,60 %</b></span></div>
+  
+<svg viewBox="0 0 330 160" class="chart" role="img" aria-label="S&amp;P 500 in dieser Woche">
+  <text x="40.8" y="153" class="tick" text-anchor="middle">Mo</text><line x1="80.7" x2="80.7" y1="8" y2="138" class="grid"/><text x="120.5" y="153" class="tick" text-anchor="middle">Di</text><line x1="160.4" x2="160.4" y1="8" y2="138" class="grid"/><text x="200.3" y="153" class="tick" text-anchor="middle">Mi</text><line x1="240.1" x2="240.1" y1="8" y2="138" class="grid"/><text x="261.6" y="153" class="tick" text-anchor="middle">Fr</text>
+  <line x1="4" x2="280" y1="138" y2="138" class="axis"/>
+  <line x1="4" x2="280" y1="129.0" y2="129.0" class="base"/>
+  <text x="286" y="133.0" class="tick">6.910</text>
+  <path d="M4.0,36.6 L10.1,22.6 L16.3,27.7 L22.4,28.4 L28.5,30.0 L34.7,32.4 L40.8,34.3 L46.9,29.8 L53.1,36.9 L59.2,29.9 L65.3,33.3 L71.5,27.1 L77.6,34.4 L83.7,41.1 L89.9,55.6 L96.0,56.4 L102.1,56.4 L108.3,57.5 L114.4,44.3 L120.5,42.7 L126.7,44.0 L132.8,49.2 L138.9,44.7 L145.1,51.9 L151.2,52.2 L157.3,44.9 L163.5,88.6 L169.6,102.7 L175.7,101.2 L181.9,99.0 L188.0,93.8 L194.1,78.9 L200.3,67.1 L206.4,55.5 L212.5,53.5 L218.7,47.1 L224.8,53.6 L230.9,53.5 L237.1,50.2 L243.2,40.7 L249.3,32.1 L255.5,25.5 L261.6,25.1 L267.7,21.7 L273.9,20.8 L280.0,17.0" class="line wk-up"/>
+  <circle cx="280.0" cy="17.0" r="3.5" class="dot wk-up"/>
+</svg>
+</div>
+<div class="card idx-card">
+  <div class="card-head"><h3>Nasdaq 100</h3><span class='muted'>26.726,39 · <b class='up'>+6,78 %</b></span></div>
+  
+<svg viewBox="0 0 330 160" class="chart" role="img" aria-label="Nasdaq 100 in dieser Woche">
+  <text x="40.8" y="153" class="tick" text-anchor="middle">Mo</text><line x1="80.7" x2="80.7" y1="8" y2="138" class="grid"/><text x="120.5" y="153" class="tick" text-anchor="middle">Di</text><line x1="160.4" x2="160.4" y1="8" y2="138" class="grid"/><text x="200.3" y="153" class="tick" text-anchor="middle">Mi</text><line x1="240.1" x2="240.1" y1="8" y2="138" class="grid"/><text x="261.6" y="153" class="tick" text-anchor="middle">Fr</text>
+  <line x1="4" x2="280" y1="138" y2="138" class="axis"/>
+  <line x1="4" x2="280" y1="129.0" y2="129.0" class="base"/>
+  <text x="286" y="133.0" class="tick">25.029</text>
+  <path d="M4.0,31.7 L10.1,17.0 L16.3,24.3 L22.4,24.1 L28.5,25.4 L34.7,26.9 L40.8,28.7 L46.9,26.4 L53.1,32.9 L59.2,27.1 L65.3,30.2 L71.5,23.5 L77.6,28.3 L83.7,49.4 L89.9,66.3 L96.0,69.0 L102.1,70.9 L108.3,71.4 L114.4,57.6 L120.5,55.2 L126.7,57.3 L132.8,61.3 L138.9,57.6 L145.1,65.4 L151.2,66.7 L157.3,59.5 L163.5,107.3 L169.6,125.6 L175.7,125.5 L181.9,123.6 L188.0,117.3 L194.1,104.1 L200.3,93.3 L206.4,81.2 L212.5,76.7 L218.7,69.1 L224.8,74.1 L230.9,74.1 L237.1,69.3 L243.2,60.2 L249.3,51.5 L255.5,42.7 L261.6,41.8 L267.7,38.9 L273.9,38.1 L280.0,29.5" class="line wk-up"/>
+  <circle cx="280.0" cy="29.5" r="3.5" class="dot wk-up"/>
+</svg>
+</div>
+<div class="card idx-card">
+  <div class="card-head"><h3>Dow Jones</h3><span class='muted'>50.774,94 · <b class='up'>+5,46 %</b></span></div>
+  
+<svg viewBox="0 0 330 160" class="chart" role="img" aria-label="Dow Jones in dieser Woche">
+  <text x="40.8" y="153" class="tick" text-anchor="middle">Mo</text><line x1="80.7" x2="80.7" y1="8" y2="138" class="grid"/><text x="120.5" y="153" class="tick" text-anchor="middle">Di</text><line x1="160.4" x2="160.4" y1="8" y2="138" class="grid"/><text x="200.3" y="153" class="tick" text-anchor="middle">Mi</text><line x1="240.1" x2="240.1" y1="8" y2="138" class="grid"/><text x="261.6" y="153" class="tick" text-anchor="middle">Fr</text>
+  <line x1="4" x2="280" y1="138" y2="138" class="axis"/>
+  <line x1="4" x2="280" y1="129.0" y2="129.0" class="base"/>
+  <text x="286" y="133.0" class="tick">48.147</text>
+  <path d="M4.0,75.0 L10.1,63.5 L16.3,63.6 L22.4,62.8 L28.5,64.1 L34.7,66.0 L40.8,66.3 L46.9,62.4 L53.1,67.6 L59.2,61.9 L65.3,65.8 L71.5,60.5 L77.6,67.3 L83.7,56.5 L89.9,66.4 L96.0,65.8 L102.1,63.8 L108.3,62.4 L114.4,52.3 L120.5,49.7 L126.7,49.4 L132.8,53.8 L138.9,49.5 L145.1,55.0 L151.2,54.4 L157.3,49.2 L163.5,79.6 L169.6,85.5 L175.7,80.9 L181.9,76.8 L188.0,72.9 L194.1,60.5 L200.3,49.9 L206.4,40.2 L212.5,40.2 L218.7,34.8 L224.8,41.3 L230.9,42.0 L237.1,42.2 L243.2,33.0 L249.3,25.9 L255.5,21.0 L261.6,21.1 L267.7,18.1 L273.9,17.4 L280.0,17.0" class="line wk-up"/>
+  <circle cx="280.0" cy="17.0" r="3.5" class="dot wk-up"/>
+</svg>
+</div>
+<div class="card idx-card">
+  <div class="card-head"><h3>DAX</h3><span class='muted'>25.441,24 · <b class='up'>+2,57 %</b></span></div>
+  
+<svg viewBox="0 0 330 160" class="chart" role="img" aria-label="DAX in dieser Woche">
+  <text x="30.3" y="153" class="tick" text-anchor="middle">Mo</text><line x1="58.2" x2="58.2" y1="8" y2="138" class="grid"/><text x="86.1" y="153" class="tick" text-anchor="middle">Di</text><line x1="114.1" x2="114.1" y1="8" y2="138" class="grid"/><text x="142.0" y="153" class="tick" text-anchor="middle">Mi</text><line x1="169.9" x2="169.9" y1="8" y2="138" class="grid"/><text x="197.9" y="153" class="tick" text-anchor="middle">Do</text><line x1="225.8" x2="225.8" y1="8" y2="138" class="grid"/><text x="253.7" y="153" class="tick" text-anchor="middle">Fr</text>
+  <line x1="4" x2="280" y1="138" y2="138" class="axis"/>
+  <line x1="4" x2="280" y1="114.1" y2="114.1" class="base"/>
+  <text x="286" y="118.1" class="tick">24.803</text>
+  <path d="M4.0,94.2 L7.3,83.5 L10.6,86.0 L13.9,86.7 L17.1,85.6 L20.4,81.9 L23.7,82.3 L27.0,83.7 L30.3,85.7 L33.6,86.3 L36.9,83.4 L40.1,59.0 L43.4,53.7 L46.7,46.8 L50.0,34.9 L53.3,29.8 L56.6,34.5 L59.9,52.6 L63.1,51.7 L66.4,49.6 L69.7,55.6 L73.0,56.0 L76.3,65.9 L79.6,63.7 L82.9,60.4 L86.1,65.4 L89.4,59.7 L92.7,73.1 L96.0,75.1 L99.3,67.5 L102.6,57.0 L105.9,74.2 L109.1,79.4 L112.4,82.1 L115.7,73.4 L119.0,71.4 L122.3,86.6 L125.6,80.8 L128.9,85.2 L132.1,73.7 L135.4,83.7 L138.7,89.8 L142.0,97.2 L145.3,94.3 L148.6,100.7 L151.9,102.3 L155.1,101.3 L158.4,98.3 L161.7,117.8 L165.0,119.5 L168.3,129.0 L171.6,64.7 L174.9,53.4 L178.1,51.6 L181.4,46.6 L184.7,51.8 L188.0,62.7 L191.3,59.5 L194.6,63.6 L197.9,61.9 L201.1,61.4 L204.4,59.3 L207.7,52.8 L211.0,53.7 L214.3,47.0 L217.6,46.5 L220.9,43.2 L224.1,52.7 L227.4,24.9 L230.7,18.4 L234.0,19.4 L237.3,23.5 L240.6,19.8 L243.9,19.1 L247.1,23.2 L250.4,31.6 L253.7,30.1 L257.0,27.9 L260.3,26.4 L263.6,31.4 L266.9,36.2 L270.1,34.5 L273.4,25.1 L276.7,17.0 L280.0,19.1" class="line wk-up"/>
+  <circle cx="280.0" cy="19.1" r="3.5" class="dot wk-up"/>
+</svg>
+</div></div>
+</section>
+</div><div class="tab-panel" id="rsi" role="tabpanel">
+<section>
+  <div class="section-head">
+    <h2>Top 10 nach RSI</h2>
+    <p class="muted">RSI (14 Tage, Wilder) zum Schluss am 27.11.2026.
+    ± = Plätze gegenüber der Vorwoche (20.11.2026). Ab 70 gilt eine Aktie als überkauft.</p>
+  </div>
+  <div class="grid2">
+<div class="card rsi-card">
+  <div class="card-head">
+    <h3>S&P 500</h3>
+    <span class="muted">502 von 503 Aktien bewertet</span>
+  </div>
+  <table class="rsi-table">
+    <thead><tr><th>#</th><th title="Plätze gegenüber Vorwoche">±</th><th>Aktie</th>
+      <th class="num">RSI</th><th class="num">Woche</th></tr></thead>
+    <tbody>
+<tr>
+  <td class="rk">1</td>
+  <td class="mvc" title="Vorwoche Platz 12"><span class='mv up' title='11 Plätze gestiegen'>▲11</span></td>
+  <td class="stock"><b>MSI</b><span>Motorola Solutions</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:75.1%"></span>75,1</td>
+  <td class="num up">+4,7 %</td>
+</tr>
+<tr>
+  <td class="rk">2</td>
+  <td class="mvc" title="Vorwoche Platz 7"><span class='mv up' title='5 Plätze gestiegen'>▲5</span></td>
+  <td class="stock"><b>AIZ</b><span>Assurant</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:74.3%"></span>74,3</td>
+  <td class="num up">+3,6 %</td>
+</tr>
+<tr>
+  <td class="rk">3</td>
+  <td class="mvc" title="Vorwoche Platz 74"><span class='mv up' title='71 Plätze gestiegen'>▲71</span></td>
+  <td class="stock"><b>WTW</b><span>Willis Towers Watson</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:73.6%"></span>73,6</td>
+  <td class="num up">+8,7 %</td>
+</tr>
+<tr>
+  <td class="rk">4</td>
+  <td class="mvc" title="Vorwoche Platz 13"><span class='mv up' title='9 Plätze gestiegen'>▲9</span></td>
+  <td class="stock"><b>PNR</b><span>Pentair</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:73.2%"></span>73,2</td>
+  <td class="num up">+7,0 %</td>
+</tr>
+<tr>
+  <td class="rk">5</td>
+  <td class="mvc" title="Vorwoche Platz 25"><span class='mv up' title='20 Plätze gestiegen'>▲20</span></td>
+  <td class="stock"><b>MRSH</b><span>Marsh McLennan</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:72.8%"></span>72,8</td>
+  <td class="num up">+5,7 %</td>
+</tr>
+<tr>
+  <td class="rk">6</td>
+  <td class="mvc" title="Vorwoche Platz 10"><span class='mv up' title='4 Plätze gestiegen'>▲4</span></td>
+  <td class="stock"><b>WMT</b><span>Walmart</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:72.1%"></span>72,1</td>
+  <td class="num up">+4,0 %</td>
+</tr>
+<tr>
+  <td class="rk">7</td>
+  <td class="mvc" title="Vorwoche Platz 4"><span class='mv down' title='3 Plätze gefallen'>▼3</span></td>
+  <td class="stock"><b>PTC</b><span>PTC Inc.</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:71.5%"></span>71,5</td>
+  <td class="num up">+0,9 %</td>
+</tr>
+<tr>
+  <td class="rk">8</td>
+  <td class="mvc" title="Vorwoche Platz 43"><span class='mv up' title='35 Plätze gestiegen'>▲35</span></td>
+  <td class="stock"><b>EXR</b><span>Extra Space Storage</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:71.3%"></span>71,3</td>
+  <td class="num up">+4,4 %</td>
+</tr>
+<tr>
+  <td class="rk">9</td>
+  <td class="mvc" title="Vorwoche Platz 14"><span class='mv up' title='5 Plätze gestiegen'>▲5</span></td>
+  <td class="stock"><b>CLX</b><span>Clorox</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:71.3%"></span>71,3</td>
+  <td class="num up">+6,2 %</td>
+</tr>
+<tr>
+  <td class="rk">10</td>
+  <td class="mvc" title="Vorwoche Platz 8"><span class='mv down' title='2 Plätze gefallen'>▼2</span></td>
+  <td class="stock"><b>VLTO</b><span>Veralto</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:71.2%"></span>71,2</td>
+  <td class="num up">+2,9 %</td>
+</tr></tbody>
+  </table>
+</div>
+<div class="card rsi-card">
+  <div class="card-head">
+    <h3>Nasdaq 100</h3>
+    <span class="muted">100 von 101 Aktien bewertet</span>
+  </div>
+  <table class="rsi-table">
+    <thead><tr><th>#</th><th title="Plätze gegenüber Vorwoche">±</th><th>Aktie</th>
+      <th class="num">RSI</th><th class="num">Woche</th></tr></thead>
+    <tbody>
+<tr>
+  <td class="rk">1</td>
+  <td class="mvc" title="Vorwoche Platz 2"><span class='mv up' title='1 Plätze gestiegen'>▲1</span></td>
+  <td class="stock"><b>WMT</b><span>Walmart</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:72.1%"></span>72,1</td>
+  <td class="num up">+4,0 %</td>
+</tr>
+<tr>
+  <td class="rk">2</td>
+  <td class="mvc" title="Vorwoche Platz 5"><span class='mv up' title='3 Plätze gestiegen'>▲3</span></td>
+  <td class="stock"><b>ORLY</b><span>O&#x27;Reilly Automotive</span></td>
+  <td class="num rsi"><span class="bar" style="--v:68.7%"></span>68,7</td>
+  <td class="num up">+3,9 %</td>
+</tr>
+<tr>
+  <td class="rk">3</td>
+  <td class="mvc" title="Vorwoche Platz 7"><span class='mv up' title='4 Plätze gestiegen'>▲4</span></td>
+  <td class="stock"><b>REGN</b><span>Regeneron Pharmaceuticals</span></td>
+  <td class="num rsi"><span class="bar" style="--v:68.5%"></span>68,5</td>
+  <td class="num up">+7,8 %</td>
+</tr>
+<tr>
+  <td class="rk">4</td>
+  <td class="mvc" title="Vorwoche Platz 3"><span class='mv down' title='1 Plätze gefallen'>▼1</span></td>
+  <td class="stock"><b>CMCSA</b><span>Comcast</span></td>
+  <td class="num rsi"><span class="bar" style="--v:68.4%"></span>68,4</td>
+  <td class="num up">+4,7 %</td>
+</tr>
+<tr>
+  <td class="rk">5</td>
+  <td class="mvc" title="Vorwoche Platz 13"><span class='mv up' title='8 Plätze gestiegen'>▲8</span></td>
+  <td class="stock"><b>ADP</b><span>Automatic Data Processing</span></td>
+  <td class="num rsi"><span class="bar" style="--v:68.2%"></span>68,2</td>
+  <td class="num up">+5,9 %</td>
+</tr>
+<tr>
+  <td class="rk">6</td>
+  <td class="mvc" title="Vorwoche Platz 4"><span class='mv down' title='2 Plätze gefallen'>▼2</span></td>
+  <td class="stock"><b>IDXX</b><span>Idexx Laboratories</span></td>
+  <td class="num rsi"><span class="bar" style="--v:68.0%"></span>68,0</td>
+  <td class="num up">+6,4 %</td>
+</tr>
+<tr>
+  <td class="rk">7</td>
+  <td class="mvc" title="Vorwoche Platz 15"><span class='mv up' title='8 Plätze gestiegen'>▲8</span></td>
+  <td class="stock"><b>CPRT</b><span>Copart</span></td>
+  <td class="num rsi"><span class="bar" style="--v:66.9%"></span>66,9</td>
+  <td class="num up">+6,8 %</td>
+</tr>
+<tr>
+  <td class="rk">8</td>
+  <td class="mvc" title="Vorwoche Platz 12"><span class='mv up' title='4 Plätze gestiegen'>▲4</span></td>
+  <td class="stock"><b>GILD</b><span>Gilead Sciences</span></td>
+  <td class="num rsi"><span class="bar" style="--v:66.1%"></span>66,1</td>
+  <td class="num up">+6,4 %</td>
+</tr>
+<tr>
+  <td class="rk">9</td>
+  <td class="mvc" title="Vorwoche Platz 11"><span class='mv up' title='2 Plätze gestiegen'>▲2</span></td>
+  <td class="stock"><b>ROP</b><span>Roper Technologies</span></td>
+  <td class="num rsi"><span class="bar" style="--v:66.0%"></span>66,0</td>
+  <td class="num up">+5,4 %</td>
+</tr>
+<tr>
+  <td class="rk">10</td>
+  <td class="mvc" title="Vorwoche Platz 8"><span class='mv down' title='2 Plätze gefallen'>▼2</span></td>
+  <td class="stock"><b>GEHC</b><span>GE HealthCare</span></td>
+  <td class="num rsi"><span class="bar" style="--v:65.7%"></span>65,7</td>
+  <td class="num up">+4,9 %</td>
+</tr></tbody>
+  </table>
+</div>
+<div class="card rsi-card">
+  <div class="card-head">
+    <h3>Dow Jones</h3>
+    <span class="muted">30 von 30 Aktien bewertet</span>
+  </div>
+  <table class="rsi-table">
+    <thead><tr><th>#</th><th title="Plätze gegenüber Vorwoche">±</th><th>Aktie</th>
+      <th class="num">RSI</th><th class="num">Woche</th></tr></thead>
+    <tbody>
+<tr>
+  <td class="rk">1</td>
+  <td class="mvc" title="Vorwoche Platz 1"><span class='mv flat' title='Unverändert'>=</span></td>
+  <td class="stock"><b>WMT</b><span>Walmart</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:72.1%"></span>72,1</td>
+  <td class="num up">+4,0 %</td>
+</tr>
+<tr>
+  <td class="rk">2</td>
+  <td class="mvc" title="Vorwoche Platz 5"><span class='mv up' title='3 Plätze gestiegen'>▲3</span></td>
+  <td class="stock"><b>DIS</b><span>Walt Disney Company (The)</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:70.9%"></span>70,9</td>
+  <td class="num up">+7,8 %</td>
+</tr>
+<tr>
+  <td class="rk">3</td>
+  <td class="mvc" title="Vorwoche Platz 6"><span class='mv up' title='3 Plätze gestiegen'>▲3</span></td>
+  <td class="stock"><b>HD</b><span>Home Depot (The)</span></td>
+  <td class="num rsi"><span class="bar" style="--v:68.9%"></span>68,9</td>
+  <td class="num up">+6,8 %</td>
+</tr>
+<tr>
+  <td class="rk">4</td>
+  <td class="mvc" title="Vorwoche Platz 3"><span class='mv down' title='1 Plätze gefallen'>▼1</span></td>
+  <td class="stock"><b>MCD</b><span>McDonald&#x27;s</span></td>
+  <td class="num rsi"><span class="bar" style="--v:68.1%"></span>68,1</td>
+  <td class="num up">+3,4 %</td>
+</tr>
+<tr>
+  <td class="rk">5</td>
+  <td class="mvc" title="Vorwoche Platz 2"><span class='mv down' title='3 Plätze gefallen'>▼3</span></td>
+  <td class="stock"><b>PG</b><span>Procter &amp; Gamble</span></td>
+  <td class="num rsi"><span class="bar" style="--v:65.8%"></span>65,8</td>
+  <td class="num up">+2,1 %</td>
+</tr>
+<tr>
+  <td class="rk">6</td>
+  <td class="mvc" title="Vorwoche Platz 8"><span class='mv up' title='2 Plätze gestiegen'>▲2</span></td>
+  <td class="stock"><b>MMM</b><span>3M</span></td>
+  <td class="num rsi"><span class="bar" style="--v:64.7%"></span>64,7</td>
+  <td class="num up">+7,4 %</td>
+</tr>
+<tr>
+  <td class="rk">7</td>
+  <td class="mvc" title="Vorwoche Platz 7"><span class='mv flat' title='Unverändert'>=</span></td>
+  <td class="stock"><b>TRV</b><span>Travelers Companies (The)</span></td>
+  <td class="num rsi"><span class="bar" style="--v:62.2%"></span>62,2</td>
+  <td class="num up">+3,6 %</td>
+</tr>
+<tr>
+  <td class="rk">8</td>
+  <td class="mvc" title="Vorwoche Platz 12"><span class='mv up' title='4 Plätze gestiegen'>▲4</span></td>
+  <td class="stock"><b>V</b><span>Visa Inc.</span></td>
+  <td class="num rsi"><span class="bar" style="--v:61.9%"></span>61,9</td>
+  <td class="num up">+6,9 %</td>
+</tr>
+<tr>
+  <td class="rk">9</td>
+  <td class="mvc" title="Vorwoche Platz 9"><span class='mv flat' title='Unverändert'>=</span></td>
+  <td class="stock"><b>SHW</b><span>Sherwin-Williams</span></td>
+  <td class="num rsi"><span class="bar" style="--v:61.8%"></span>61,8</td>
+  <td class="num up">+6,9 %</td>
+</tr>
+<tr>
+  <td class="rk">10</td>
+  <td class="mvc" title="Vorwoche Platz 15"><span class='mv up' title='5 Plätze gestiegen'>▲5</span></td>
+  <td class="stock"><b>AMGN</b><span>Amgen</span></td>
+  <td class="num rsi"><span class="bar" style="--v:61.3%"></span>61,3</td>
+  <td class="num up">+8,8 %</td>
+</tr></tbody>
+  </table>
+</div>
+<div class="card rsi-card">
+  <div class="card-head">
+    <h3>DAX</h3>
+    <span class="muted">40 von 40 Aktien bewertet</span>
+  </div>
+  <table class="rsi-table">
+    <thead><tr><th>#</th><th title="Plätze gegenüber Vorwoche">±</th><th>Aktie</th>
+      <th class="num">RSI</th><th class="num">Woche</th></tr></thead>
+    <tbody>
+<tr>
+  <td class="rk">1</td>
+  <td class="mvc" title="Vorwoche Platz 2"><span class='mv up' title='1 Plätze gestiegen'>▲1</span></td>
+  <td class="stock"><b>HEI.DE</b><span>Heidelberg Materials</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:74.1%"></span>74,1</td>
+  <td class="num up">+7,8 %</td>
+</tr>
+<tr>
+  <td class="rk">2</td>
+  <td class="mvc" title="Vorwoche Platz 3"><span class='mv up' title='1 Plätze gestiegen'>▲1</span></td>
+  <td class="stock"><b>HEN3.DE</b><span>Henkel</span></td>
+  <td class="num rsi hot"><span class="bar" style="--v:70.6%"></span>70,6</td>
+  <td class="num up">+3,3 %</td>
+</tr>
+<tr>
+  <td class="rk">3</td>
+  <td class="mvc" title="Vorwoche Platz 1"><span class='mv down' title='2 Plätze gefallen'>▼2</span></td>
+  <td class="stock"><b>QIA.DE</b><span>Qiagen</span></td>
+  <td class="num rsi"><span class="bar" style="--v:66.8%"></span>66,8</td>
+  <td class="num up">+0,1 %</td>
+</tr>
+<tr>
+  <td class="rk">4</td>
+  <td class="mvc" title="Vorwoche Platz 11"><span class='mv up' title='7 Plätze gestiegen'>▲7</span></td>
+  <td class="stock"><b>VNA.DE</b><span>Vonovia</span></td>
+  <td class="num rsi"><span class="bar" style="--v:66.6%"></span>66,6</td>
+  <td class="num up">+5,3 %</td>
+</tr>
+<tr>
+  <td class="rk">5</td>
+  <td class="mvc" title="Vorwoche Platz 5"><span class='mv flat' title='Unverändert'>=</span></td>
+  <td class="stock"><b>FRE.DE</b><span>Fresenius</span></td>
+  <td class="num rsi"><span class="bar" style="--v:65.8%"></span>65,8</td>
+  <td class="num up">+3,3 %</td>
+</tr>
+<tr>
+  <td class="rk">6</td>
+  <td class="mvc" title="Vorwoche Platz 6"><span class='mv flat' title='Unverändert'>=</span></td>
+  <td class="stock"><b>ZAL.DE</b><span>Zalando</span></td>
+  <td class="num rsi"><span class="bar" style="--v:64.6%"></span>64,6</td>
+  <td class="num up">+5,6 %</td>
+</tr>
+<tr>
+  <td class="rk">7</td>
+  <td class="mvc" title="Vorwoche Platz 10"><span class='mv up' title='3 Plätze gestiegen'>▲3</span></td>
+  <td class="stock"><b>DTE.DE</b><span>Deutsche Telekom</span></td>
+  <td class="num rsi"><span class="bar" style="--v:60.6%"></span>60,6</td>
+  <td class="num up">+3,7 %</td>
+</tr>
+<tr>
+  <td class="rk">8</td>
+  <td class="mvc" title="Vorwoche Platz 4"><span class='mv down' title='4 Plätze gefallen'>▼4</span></td>
+  <td class="stock"><b>MUV2.DE</b><span>Munich Re</span></td>
+  <td class="num rsi"><span class="bar" style="--v:59.4%"></span>59,4</td>
+  <td class="num up">+0,9 %</td>
+</tr>
+<tr>
+  <td class="rk">9</td>
+  <td class="mvc" title="Vorwoche Platz 33"><span class='mv up' title='24 Plätze gestiegen'>▲24</span></td>
+  <td class="stock"><b>BMW.DE</b><span>BMW</span></td>
+  <td class="num rsi"><span class="bar" style="--v:58.5%"></span>58,5</td>
+  <td class="num up">+9,7 %</td>
+</tr>
+<tr>
+  <td class="rk">10</td>
+  <td class="mvc" title="Vorwoche Platz 20"><span class='mv up' title='10 Plätze gestiegen'>▲10</span></td>
+  <td class="stock"><b>DTG.DE</b><span>Daimler Truck</span></td>
+  <td class="num rsi"><span class="bar" style="--v:58.3%"></span>58,3</td>
+  <td class="num up">+6,1 %</td>
+</tr></tbody>
+  </table>
+</div></div>
+</section>
+</div><div class="tab-panel" id="selling-climax" role="tabpanel">
+<section>
+  <div class="section-head">
+    <h2>Selling Climax</h2>
+    <p class="muted">Aktien, deren Tagestief zwischen 23.11.2026 und 27.11.2026
+    unter dem tiefsten Kurs der vorangegangenen 52 Wochen lag <b>und</b> die die Woche trotzdem über ihrem
+    Eröffnungskurs vom ersten Handelstag beendet haben. Der Abverkauf wurde also noch in derselben Woche
+    aufgefangen. Sortiert nach Volumen am Tief im Verhältnis zum 50-Tage-Durchschnitt. Ab 2×
+    gilt es als Klimax-Volumen, das typische Zeichen einer Kapitulation.</p>
+  </div>
+  <div class="tiles">
+<div class="tile">
+  <div class="tile-label">S&P 500</div>
+  <div class="tile-value">7</div>
+  <div class="tile-sub">aus 18 neuen 52W-Tiefs · 1 mit Klimax-Volumen</div>
+</div>
+<div class="tile">
+  <div class="tile-label">Nasdaq 100</div>
+  <div class="tile-value">1</div>
+  <div class="tile-sub">aus 5 neuen 52W-Tiefs · 0 mit Klimax-Volumen</div>
+</div>
+<div class="tile">
+  <div class="tile-label">Dow Jones</div>
+  <div class="tile-value">0</div>
+  <div class="tile-sub">aus 2 neuen 52W-Tiefs · 0 mit Klimax-Volumen</div>
+</div>
+<div class="tile">
+  <div class="tile-label">DAX</div>
+  <div class="tile-value">3</div>
+  <div class="tile-sub">aus 3 neuen 52W-Tiefs · 0 mit Klimax-Volumen</div>
+</div></div>
+  
+  
+<div class="card climax-card">
+  <div class="card-head">
+    <h3>S&P 500</h3>
+    <span class="muted">7 Selling Climax · 18 neue 52W-Tiefs · 503 Aktien geprüft</span>
+  </div>
+  <div class="table-scroll"><table class="climax-table"><thead><tr><th>Aktie</th><th>Tief am</th><th class="num">Neues Tief</th>
+      <th class="num">vs. altes Tief</th><th class="num">Schluss</th>
+      <th class="num" title="Wochenschluss gegenüber Eröffnung der Woche">vs. Eröffnung</th><th class="num">seit Tief</th>
+      <th class="num">Woche</th><th class="num">Volumen</th><th class="num">RSI</th></tr></thead>
+<tbody>
+<tr>
+  <td class="stock"><b>IP</b><span>International Paper</span></td>
+  <td>Di, 24.11. <span class='muted'>(2×)</span></td>
+  <td class="num">28,42</td>
+  <td class="num down">−2,9 %</td>
+  <td class="num">34,29</td>
+  <td class="num up" title="Eröffnung der Woche: 31,00">+10,6 %</td>
+  <td class="num up">+20,7 %</td>
+  <td class="num up">+12,9 %</td>
+  <td class="num"><span class='vol hot'>2,2×</span></td>
+  <td class="num">55</td>
+</tr>
+<tr>
+  <td class="stock"><b>CMI</b><span>Cummins</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">400,51</td>
+  <td class="num down">−0,1 %</td>
+  <td class="num">431,16</td>
+  <td class="num up" title="Eröffnung der Woche: 425,33">+1,4 %</td>
+  <td class="num up">+7,7 %</td>
+  <td class="num up">+6,8 %</td>
+  <td class="num"><span class='vol'>1,4×</span></td>
+  <td class="num">39</td>
+</tr>
+<tr>
+  <td class="stock"><b>MAA</b><span>Mid-America Apartment Communities</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">111,71</td>
+  <td class="num down">−0,9 %</td>
+  <td class="num">117,49</td>
+  <td class="num up" title="Eröffnung der Woche: 113,10">+3,9 %</td>
+  <td class="num up">+5,2 %</td>
+  <td class="num up">+4,1 %</td>
+  <td class="num"><span class='vol'>1,3×</span></td>
+  <td class="num">51</td>
+</tr>
+<tr>
+  <td class="stock"><b>EXE</b><span>Expand Energy</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">80,46</td>
+  <td class="num down">−0,7 %</td>
+  <td class="num">87,45</td>
+  <td class="num up" title="Eröffnung der Woche: 80,80">+8,2 %</td>
+  <td class="num up">+8,7 %</td>
+  <td class="num up">+7,6 %</td>
+  <td class="num"><span class='vol'>1,2×</span></td>
+  <td class="num">52</td>
+</tr>
+<tr>
+  <td class="stock"><b>NVR</b><span>NVR, Inc.</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">5.380,03</td>
+  <td class="num down">−1,4 %</td>
+  <td class="num">6.034,41</td>
+  <td class="num up" title="Eröffnung der Woche: 5.508,02">+9,6 %</td>
+  <td class="num up">+12,2 %</td>
+  <td class="num up">+10,4 %</td>
+  <td class="num"><span class='vol'>1,0×</span></td>
+  <td class="num">54</td>
+</tr></tbody></table></div>
+<details class="more"><summary>Weitere 2 anzeigen</summary>
+<div class="table-scroll"><table class="climax-table"><thead><tr><th>Aktie</th><th>Tief am</th><th class="num">Neues Tief</th>
+      <th class="num">vs. altes Tief</th><th class="num">Schluss</th>
+      <th class="num" title="Wochenschluss gegenüber Eröffnung der Woche">vs. Eröffnung</th><th class="num">seit Tief</th>
+      <th class="num">Woche</th><th class="num">Volumen</th><th class="num">RSI</th></tr></thead>
+<tbody>
+<tr>
+  <td class="stock"><b>CPT</b><span>Camden Property Trust</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">94,90</td>
+  <td class="num down">−0,4 %</td>
+  <td class="num">98,95</td>
+  <td class="num up" title="Eröffnung der Woche: 96,18">+2,9 %</td>
+  <td class="num up">+4,3 %</td>
+  <td class="num up">+3,3 %</td>
+  <td class="num"><span class='vol'>0,8×</span></td>
+  <td class="num">50</td>
+</tr>
+<tr>
+  <td class="stock"><b>BKNG</b><span>Booking Holdings</span></td>
+  <td>Mi, 25.11. <span class='muted'>(2×)</span></td>
+  <td class="num">143,55</td>
+  <td class="num down">−0,4 %</td>
+  <td class="num">150,39</td>
+  <td class="num up" title="Eröffnung der Woche: 149,25">+0,8 %</td>
+  <td class="num up">+4,8 %</td>
+  <td class="num up">+3,8 %</td>
+  <td class="num"><span class='vol'>0,8×</span></td>
+  <td class="num">43</td>
+</tr></tbody></table></div></details>
+</div>
+<div class="card climax-card">
+  <div class="card-head">
+    <h3>Nasdaq 100</h3>
+    <span class="muted">1 Selling Climax · 5 neue 52W-Tiefs · 101 Aktien geprüft</span>
+  </div>
+  <div class="table-scroll"><table class="climax-table"><thead><tr><th>Aktie</th><th>Tief am</th><th class="num">Neues Tief</th>
+      <th class="num">vs. altes Tief</th><th class="num">Schluss</th>
+      <th class="num" title="Wochenschluss gegenüber Eröffnung der Woche">vs. Eröffnung</th><th class="num">seit Tief</th>
+      <th class="num">Woche</th><th class="num">Volumen</th><th class="num">RSI</th></tr></thead>
+<tbody>
+<tr>
+  <td class="stock"><b>BKNG</b><span>Booking Holdings</span></td>
+  <td>Mi, 25.11. <span class='muted'>(2×)</span></td>
+  <td class="num">143,55</td>
+  <td class="num down">−0,4 %</td>
+  <td class="num">150,39</td>
+  <td class="num up" title="Eröffnung der Woche: 149,25">+0,8 %</td>
+  <td class="num up">+4,8 %</td>
+  <td class="num up">+3,8 %</td>
+  <td class="num"><span class='vol'>0,8×</span></td>
+  <td class="num">43</td>
+</tr></tbody></table></div>
+</div>
+<div class="card climax-card">
+  <div class="card-head">
+    <h3>Dow Jones</h3>
+    <span class="muted">0 Selling Climax · 2 neue 52W-Tiefs · 30 Aktien geprüft</span>
+  </div>
+  <p class='muted empty'>Kein Selling Climax in dieser Woche. 2 Aktien hatten ein neues 52-Wochen-Tief, schlossen die Woche aber nicht über ihrer Eröffnung.</p>
+</div>
+<div class="card climax-card">
+  <div class="card-head">
+    <h3>DAX</h3>
+    <span class="muted">3 Selling Climax · 3 neue 52W-Tiefs · 40 Aktien geprüft</span>
+  </div>
+  <div class="table-scroll"><table class="climax-table"><thead><tr><th>Aktie</th><th>Tief am</th><th class="num">Neues Tief</th>
+      <th class="num">vs. altes Tief</th><th class="num">Schluss</th>
+      <th class="num" title="Wochenschluss gegenüber Eröffnung der Woche">vs. Eröffnung</th><th class="num">seit Tief</th>
+      <th class="num">Woche</th><th class="num">Volumen</th><th class="num">RSI</th></tr></thead>
+<tbody>
+<tr>
+  <td class="stock"><b>PAH3.DE</b><span>Porsche SE</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">21,71</td>
+  <td class="num down">−2,6 %</td>
+  <td class="num">24,28</td>
+  <td class="num up" title="Eröffnung der Woche: 22,20">+9,4 %</td>
+  <td class="num up">+11,8 %</td>
+  <td class="num up">+9,0 %</td>
+  <td class="num"><span class='vol'>1,5×</span></td>
+  <td class="num">49</td>
+</tr>
+<tr>
+  <td class="stock"><b>VOW3.DE</b><span>Volkswagen Group</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">61,62</td>
+  <td class="num down">−1,6 %</td>
+  <td class="num">68,60</td>
+  <td class="num up" title="Eröffnung der Woche: 62,70">+9,4 %</td>
+  <td class="num up">+11,3 %</td>
+  <td class="num up">+9,5 %</td>
+  <td class="num"><span class='vol'>1,2×</span></td>
+  <td class="num">53</td>
+</tr>
+<tr>
+  <td class="stock"><b>MBG.DE</b><span>Mercedes-Benz Group</span></td>
+  <td>Di, 24.11. <span class='muted'>(2×)</span></td>
+  <td class="num">37,09</td>
+  <td class="num down">−1,3 %</td>
+  <td class="num">38,95</td>
+  <td class="num up" title="Eröffnung der Woche: 37,55">+3,7 %</td>
+  <td class="num up">+5,0 %</td>
+  <td class="num up">+3,5 %</td>
+  <td class="num"><span class='vol'>1,1×</span></td>
+  <td class="num">44</td>
+</tr></tbody></table></div>
+</div>
+</section>
+</div><div class="tab-panel" id="moving-average" role="tabpanel">
+<section>
+  <div class="section-head">
+    <h2>Moving Average · SMA 10 kreuzt SMA 21</h2>
+    <p class="muted">Aktien aus S&amp;P 500 und DAX, je Index getrennt, deren 10-Tage-Durchschnitt zwischen 23.11.2026
+    und 27.11.2026 den 21-Tage-Durchschnitt von unten gekreuzt hat (einfache Durchschnitte der
+    Schlusskurse). Intakte Kreuzungen stehen oben, sortiert nach Abstand der beiden Linien am Wochenschluss.
+    Grün hervorgehoben sind Aktien, deren Kurs an einem Tag der Woche SMA 10 und SMA 20
+    zugleich von unten durchbrochen und über beiden geschlossen hat.</p>
+  </div>
+  <div class="index-block"><h3 class="index-title">S&amp;P 500</h3>
+<div class="card climax-card pc-card">
+  <div class="card-head">
+    <h3>Kurs kreuzt SMA 10 und SMA 20 von unten</h3>
+    <span class="muted">126 Aktien · Vortag unter beiden Linien, Schluss über beiden</span>
+  </div>
+  <div class="table-scroll"><table class="climax-table"><thead><tr><th>Aktie</th><th>Durchbruch am</th><th class="num">Schluss am Tag</th>
+<th class="num">SMA 10</th><th class="num">SMA 20</th><th class="num">Schluss Woche</th><th class="num">Woche</th>
+<th class="num">RSI</th><th>Status</th></tr></thead><tbody>
+<tr>
+  <td class="stock"><b>HPQ <span class='pill pc'>+ SMA 10/21</span></b><span>HP Inc.</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">31,15</td>
+  <td class="num">28,79</td>
+  <td class="num">28,93</td>
+  <td class="num">32,15</td>
+  <td class="num up">+15,0 %</td>
+  <td class="num">61</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>SYK <span class='pill pc'>+ SMA 10/21</span></b><span>Stryker Corporation</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">316,15</td>
+  <td class="num">315,07</td>
+  <td class="num">315,17</td>
+  <td class="num">334,27</td>
+  <td class="num up">+7,8 %</td>
+  <td class="num">64</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>DXCM <span class='pill pc'>+ SMA 10/21</span></b><span>Dexcom</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">82,42</td>
+  <td class="num">81,31</td>
+  <td class="num">81,68</td>
+  <td class="num">85,15</td>
+  <td class="num up">+7,3 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>AKAM <span class='pill pc'>+ SMA 10/21</span></b><span>Akamai Technologies</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">89,22</td>
+  <td class="num">86,89</td>
+  <td class="num">87,95</td>
+  <td class="num">90,62</td>
+  <td class="num up">+6,5 %</td>
+  <td class="num">51</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>A <span class='pill pc'>+ SMA 10/21</span></b><span>Agilent Technologies</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">176,04</td>
+  <td class="num">174,60</td>
+  <td class="num">175,62</td>
+  <td class="num">180,05</td>
+  <td class="num up">+5,7 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>NOC <span class='pill pc'>+ SMA 10/21</span></b><span>Northrop Grumman</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">550,84</td>
+  <td class="num">546,20</td>
+  <td class="num">545,18</td>
+  <td class="num">561,47</td>
+  <td class="num up">+5,1 %</td>
+  <td class="num">61</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ODFL <span class='pill pc'>+ SMA 10/21</span></b><span>Old Dominion</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">174,66</td>
+  <td class="num">172,49</td>
+  <td class="num">172,40</td>
+  <td class="num">176,01</td>
+  <td class="num up">+4,7 %</td>
+  <td class="num">51</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>RMD <span class='pill pc'>+ SMA 10/21</span></b><span>ResMed</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">239,38</td>
+  <td class="num">238,16</td>
+  <td class="num">238,81</td>
+  <td class="num">242,92</td>
+  <td class="num up">+3,1 %</td>
+  <td class="num">55</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>QCOM</b><span>Qualcomm</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">168,66</td>
+  <td class="num">165,56</td>
+  <td class="num">167,46</td>
+  <td class="num">179,27</td>
+  <td class="num up">+19,6 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>COHR</b><span>Coherent Corp.</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">223,79</td>
+  <td class="num">207,95</td>
+  <td class="num">208,07</td>
+  <td class="num">223,79</td>
+  <td class="num up">+19,5 %</td>
+  <td class="num">51</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>MRNA</b><span>Moderna</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">227,38</td>
+  <td class="num">215,61</td>
+  <td class="num">226,89</td>
+  <td class="num">228,64</td>
+  <td class="num up">+17,3 %</td>
+  <td class="num">54</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>SWKS</b><span>Skyworks Solutions</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">86,66</td>
+  <td class="num">82,41</td>
+  <td class="num">83,59</td>
+  <td class="num">86,66</td>
+  <td class="num up">+17,3 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>TSLA</b><span>Tesla, Inc.</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">400,00</td>
+  <td class="num">380,43</td>
+  <td class="num">381,98</td>
+  <td class="num">400,00</td>
+  <td class="num up">+15,7 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>MOS</b><span>Mosaic Company (The)</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">21,04</td>
+  <td class="num">20,35</td>
+  <td class="num">20,80</td>
+  <td class="num">21,04</td>
+  <td class="num up">+12,8 %</td>
+  <td class="num">53</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>EL</b><span>Estée Lauder Companies (The)</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">108,13</td>
+  <td class="num">106,49</td>
+  <td class="num">107,94</td>
+  <td class="num">112,02</td>
+  <td class="num up">+12,6 %</td>
+  <td class="num">59</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr></tbody></table></div><details class="more"><summary>Weitere 111 anzeigen</summary><div class="table-scroll"><table class="climax-table"><thead><tr><th>Aktie</th><th>Durchbruch am</th><th class="num">Schluss am Tag</th>
+<th class="num">SMA 10</th><th class="num">SMA 20</th><th class="num">Schluss Woche</th><th class="num">Woche</th>
+<th class="num">RSI</th><th>Status</th></tr></thead><tbody>
+<tr>
+  <td class="stock"><b>CRH</b><span>CRH plc</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">93,66</td>
+  <td class="num">92,34</td>
+  <td class="num">93,26</td>
+  <td class="num">98,11</td>
+  <td class="num up">+11,4 %</td>
+  <td class="num">62</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>HONA</b><span>Honeywell Aerospace</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">167,60</td>
+  <td class="num">158,82</td>
+  <td class="num">159,19</td>
+  <td class="num">167,60</td>
+  <td class="num up">+11,2 %</td>
+  <td class="num">58</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>CDW</b><span>CDW Corporation</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">170,06</td>
+  <td class="num">168,42</td>
+  <td class="num">163,82</td>
+  <td class="num">179,10</td>
+  <td class="num up">+10,7 %</td>
+  <td class="num">62</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ARES</b><span>Ares Management</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">132,23</td>
+  <td class="num">130,15</td>
+  <td class="num">131,32</td>
+  <td class="num">136,46</td>
+  <td class="num up">+10,7 %</td>
+  <td class="num">60</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>APO</b><span>Apollo Global Management</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">119,84</td>
+  <td class="num">118,71</td>
+  <td class="num">118,49</td>
+  <td class="num">122,97</td>
+  <td class="num up">+10,6 %</td>
+  <td class="num">57</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>IBM</b><span>IBM</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">243,47</td>
+  <td class="num">235,43</td>
+  <td class="num">242,91</td>
+  <td class="num">248,08</td>
+  <td class="num up">+10,5 %</td>
+  <td class="num">57</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>CBRE</b><span>CBRE Group</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">133,48</td>
+  <td class="num">131,25</td>
+  <td class="num">132,59</td>
+  <td class="num">139,80</td>
+  <td class="num up">+10,3 %</td>
+  <td class="num">61</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>BX</b><span>Blackstone Inc.</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">119,35</td>
+  <td class="num">117,19</td>
+  <td class="num">118,90</td>
+  <td class="num">121,96</td>
+  <td class="num up">+10,1 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>IBKR</b><span>Interactive Brokers</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">78,23</td>
+  <td class="num">76,41</td>
+  <td class="num">76,94</td>
+  <td class="num">78,23</td>
+  <td class="num up">+9,9 %</td>
+  <td class="num">49</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>IVZ</b><span>Invesco</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">28,99</td>
+  <td class="num">28,25</td>
+  <td class="num">28,24</td>
+  <td class="num">28,99</td>
+  <td class="num up">+9,4 %</td>
+  <td class="num">53</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ZBH</b><span>Zimmer Biomet</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">105,98</td>
+  <td class="num">103,79</td>
+  <td class="num">102,38</td>
+  <td class="num">110,43</td>
+  <td class="num up">+9,2 %</td>
+  <td class="num">66</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>DOC</b><span>Healthpeak Properties</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">20,01</td>
+  <td class="num">19,80</td>
+  <td class="num">19,69</td>
+  <td class="num">20,96</td>
+  <td class="num up">+8,9 %</td>
+  <td class="num">66</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>VMC</b><span>Vulcan Materials Company</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">281,96</td>
+  <td class="num">278,96</td>
+  <td class="num">280,39</td>
+  <td class="num">295,05</td>
+  <td class="num up">+8,9 %</td>
+  <td class="num">65</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>TEL</b><span>TE Connectivity</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">217,82</td>
+  <td class="num">211,54</td>
+  <td class="num">213,65</td>
+  <td class="num">217,82</td>
+  <td class="num up">+8,9 %</td>
+  <td class="num">54</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>TKO</b><span>TKO Group Holdings</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">189,45</td>
+  <td class="num">189,15</td>
+  <td class="num">188,48</td>
+  <td class="num">193,70</td>
+  <td class="num up">+8,8 %</td>
+  <td class="num">57</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>AMGN</b><span>Amgen</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">473,94</td>
+  <td class="num">456,24</td>
+  <td class="num">459,87</td>
+  <td class="num">474,08</td>
+  <td class="num up">+8,8 %</td>
+  <td class="num">61</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>FIX</b><span>Comfort Systems USA</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">1.128,64</td>
+  <td class="num">1.104,96</td>
+  <td class="num">1.117,51</td>
+  <td class="num">1.128,64</td>
+  <td class="num up">+8,3 %</td>
+  <td class="num">45</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>PHM</b><span>PulteGroup</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">130,23</td>
+  <td class="num">126,38</td>
+  <td class="num">128,04</td>
+  <td class="num">134,49</td>
+  <td class="num up">+7,9 %</td>
+  <td class="num">63</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>BSX</b><span>Boston Scientific</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">44,14</td>
+  <td class="num">43,55</td>
+  <td class="num">43,62</td>
+  <td class="num">45,25</td>
+  <td class="num up">+7,8 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>DRI</b><span>Darden Restaurants</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">232,27</td>
+  <td class="num">230,56</td>
+  <td class="num">226,72</td>
+  <td class="num">243,26</td>
+  <td class="num up">+7,8 %</td>
+  <td class="num">67</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>EXE</b><span>Expand Energy</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">86,77</td>
+  <td class="num">84,52</td>
+  <td class="num">86,27</td>
+  <td class="num">87,45</td>
+  <td class="num up">+7,6 %</td>
+  <td class="num">52</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>PCAR</b><span>Paccar</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">105,39</td>
+  <td class="num">105,24</td>
+  <td class="num">104,29</td>
+  <td class="num">109,97</td>
+  <td class="num up">+7,6 %</td>
+  <td class="num">59</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>UHS</b><span>Universal Health Services</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">190,57</td>
+  <td class="num">187,53</td>
+  <td class="num">188,28</td>
+  <td class="num">192,96</td>
+  <td class="num up">+7,5 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>HUBB</b><span>Hubbell Incorporated</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">434,72</td>
+  <td class="num">428,91</td>
+  <td class="num">431,62</td>
+  <td class="num">434,01</td>
+  <td class="num up">+7,5 %</td>
+  <td class="num">49</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>HON</b><span>Honeywell Technologies</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">221,97</td>
+  <td class="num">221,38</td>
+  <td class="num">221,67</td>
+  <td class="num">228,48</td>
+  <td class="num up">+7,4 %</td>
+  <td class="num">59</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>MMM</b><span>3M</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">184,44</td>
+  <td class="num">183,27</td>
+  <td class="num">181,98</td>
+  <td class="num">191,23</td>
+  <td class="num up">+7,4 %</td>
+  <td class="num">65</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>APD</b><span>Air Products</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">314,26</td>
+  <td class="num">308,96</td>
+  <td class="num">310,92</td>
+  <td class="num">319,09</td>
+  <td class="num up">+7,4 %</td>
+  <td class="num">61</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>CRL</b><span>Charles River Laboratories</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">337,39</td>
+  <td class="num">332,50</td>
+  <td class="num">336,72</td>
+  <td class="num">337,39</td>
+  <td class="num up">+7,3 %</td>
+  <td class="num">52</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>GRMN</b><span>Garmin</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">282,02</td>
+  <td class="num">280,06</td>
+  <td class="num">280,65</td>
+  <td class="num">287,46</td>
+  <td class="num up">+7,2 %</td>
+  <td class="num">55</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>NUE</b><span>Nucor</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">256,75</td>
+  <td class="num">249,52</td>
+  <td class="num">255,33</td>
+  <td class="num">256,75</td>
+  <td class="num up">+7,1 %</td>
+  <td class="num">52</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>INCY</b><span>Incyte</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">123,61</td>
+  <td class="num">119,36</td>
+  <td class="num">119,40</td>
+  <td class="num">122,63</td>
+  <td class="num up">+7,0 %</td>
+  <td class="num">57</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>SHW</b><span>Sherwin-Williams</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">349,47</td>
+  <td class="num">348,27</td>
+  <td class="num">345,00</td>
+  <td class="num">363,24</td>
+  <td class="num up">+6,9 %</td>
+  <td class="num">62</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>NRG</b><span>NRG Energy</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">93,83</td>
+  <td class="num">93,26</td>
+  <td class="num">93,08</td>
+  <td class="num">93,83</td>
+  <td class="num up">+6,9 %</td>
+  <td class="num">49</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>HSIC</b><span>Henry Schein</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">87,51</td>
+  <td class="num">85,54</td>
+  <td class="num">85,88</td>
+  <td class="num">89,25</td>
+  <td class="num up">+6,9 %</td>
+  <td class="num">58</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>HD</b><span>Home Depot (The)</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">346,06</td>
+  <td class="num">344,52</td>
+  <td class="num">340,83</td>
+  <td class="num">362,15</td>
+  <td class="num up">+6,8 %</td>
+  <td class="num">69</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>BEN</b><span>Franklin Resources</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">34,18</td>
+  <td class="num">33,99</td>
+  <td class="num">34,00</td>
+  <td class="num">34,18</td>
+  <td class="num up">+6,7 %</td>
+  <td class="num">54</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>MA</b><span>Mastercard</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">647,44</td>
+  <td class="num">646,03</td>
+  <td class="num">647,28</td>
+  <td class="num">666,96</td>
+  <td class="num up">+6,6 %</td>
+  <td class="num">63</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>AOS</b><span>A. O. Smith</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">65,00</td>
+  <td class="num">64,10</td>
+  <td class="num">64,16</td>
+  <td class="num">67,40</td>
+  <td class="num up">+6,6 %</td>
+  <td class="num">65</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>GD</b><span>General Dynamics</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">360,27</td>
+  <td class="num">353,94</td>
+  <td class="num">360,14</td>
+  <td class="num">363,36</td>
+  <td class="num up">+6,4 %</td>
+  <td class="num">57</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>BBY</b><span>Best Buy</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">102,58</td>
+  <td class="num">100,60</td>
+  <td class="num">100,40</td>
+  <td class="num">104,18</td>
+  <td class="num up">+6,4 %</td>
+  <td class="num">59</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>GILD</b><span>Gilead Sciences</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">170,59</td>
+  <td class="num">168,70</td>
+  <td class="num">167,88</td>
+  <td class="num">177,00</td>
+  <td class="num up">+6,4 %</td>
+  <td class="num">66</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>INVH</b><span>Invitation Homes</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">27,24</td>
+  <td class="num">26,69</td>
+  <td class="num">26,84</td>
+  <td class="num">27,85</td>
+  <td class="num up">+6,2 %</td>
+  <td class="num">61</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>AVY</b><span>Avery Dennison</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">187,65</td>
+  <td class="num">186,07</td>
+  <td class="num">186,21</td>
+  <td class="num">192,26</td>
+  <td class="num up">+6,1 %</td>
+  <td class="num">63</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>UPS</b><span>United Parcel Service</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">110,83</td>
+  <td class="num">110,31</td>
+  <td class="num">109,94</td>
+  <td class="num">112,63</td>
+  <td class="num up">+6,0 %</td>
+  <td class="num">61</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>JBHT</b><span>J.B. Hunt</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">227,92</td>
+  <td class="num">226,37</td>
+  <td class="num">224,86</td>
+  <td class="num">231,57</td>
+  <td class="num up">+6,0 %</td>
+  <td class="num">55</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>BNY</b><span>BNY Mellon</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">149,66</td>
+  <td class="num">147,66</td>
+  <td class="num">148,83</td>
+  <td class="num">149,66</td>
+  <td class="num up">+6,0 %</td>
+  <td class="num">53</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>BIIB</b><span>Biogen</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">256,71</td>
+  <td class="num">251,78</td>
+  <td class="num">250,87</td>
+  <td class="num">264,20</td>
+  <td class="num up">+5,9 %</td>
+  <td class="num">62</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ECL</b><span>Ecolab</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">305,91</td>
+  <td class="num">303,72</td>
+  <td class="num">303,30</td>
+  <td class="num">311,67</td>
+  <td class="num up">+5,8 %</td>
+  <td class="num">61</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>MET</b><span>MetLife</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">101,07</td>
+  <td class="num">99,74</td>
+  <td class="num">100,45</td>
+  <td class="num">101,07</td>
+  <td class="num up">+5,6 %</td>
+  <td class="num">53</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>KMI</b><span>Kinder Morgan</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">31,69</td>
+  <td class="num">31,32</td>
+  <td class="num">31,58</td>
+  <td class="num">32,07</td>
+  <td class="num up">+5,6 %</td>
+  <td class="num">53</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>NDSN</b><span>Nordson Corporation</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">322,63</td>
+  <td class="num">321,69</td>
+  <td class="num">322,63</td>
+  <td class="num">324,17</td>
+  <td class="num up">+5,5 %</td>
+  <td class="num">52</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>BAX</b><span>Baxter International</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">26,59</td>
+  <td class="num">25,91</td>
+  <td class="num">25,50</td>
+  <td class="num">26,79</td>
+  <td class="num up">+5,5 %</td>
+  <td class="num">58</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>SBUX</b><span>Starbucks</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">107,74</td>
+  <td class="num">106,71</td>
+  <td class="num">106,80</td>
+  <td class="num">108,80</td>
+  <td class="num up">+5,5 %</td>
+  <td class="num">58</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ROP</b><span>Roper Technologies</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">476,48</td>
+  <td class="num">471,95</td>
+  <td class="num">471,77</td>
+  <td class="num">484,45</td>
+  <td class="num up">+5,4 %</td>
+  <td class="num">66</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>HCA</b><span>HCA Healthcare</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">491,01</td>
+  <td class="num">487,77</td>
+  <td class="num">489,40</td>
+  <td class="num">500,97</td>
+  <td class="num up">+5,3 %</td>
+  <td class="num">58</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ABNB</b><span>Airbnb</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">179,16</td>
+  <td class="num">177,59</td>
+  <td class="num">177,72</td>
+  <td class="num">179,16</td>
+  <td class="num up">+5,2 %</td>
+  <td class="num">54</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ABT</b><span>Abbott Laboratories</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">108,00</td>
+  <td class="num">105,60</td>
+  <td class="num">107,78</td>
+  <td class="num">108,07</td>
+  <td class="num up">+4,9 %</td>
+  <td class="num">55</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>BXP</b><span>BXP, Inc.</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">64,02</td>
+  <td class="num">62,89</td>
+  <td class="num">63,51</td>
+  <td class="num">64,24</td>
+  <td class="num up">+4,9 %</td>
+  <td class="num">55</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>PAYX</b><span>Paychex</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">115,08</td>
+  <td class="num">114,34</td>
+  <td class="num">114,52</td>
+  <td class="num">118,13</td>
+  <td class="num up">+4,9 %</td>
+  <td class="num">59</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>AJG</b><span>Arthur J. Gallagher &amp; Co.</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">286,82</td>
+  <td class="num">281,31</td>
+  <td class="num">279,57</td>
+  <td class="num">292,50</td>
+  <td class="num up">+4,7 %</td>
+  <td class="num">65</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>LII</b><span>Lennox International</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">349,97</td>
+  <td class="num">342,05</td>
+  <td class="num">345,53</td>
+  <td class="num">350,04</td>
+  <td class="num up">+4,6 %</td>
+  <td class="num">51</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>CSX</b><span>CSX Corporation</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">51,16</td>
+  <td class="num">50,91</td>
+  <td class="num">51,06</td>
+  <td class="num">51,38</td>
+  <td class="num up">+4,6 %</td>
+  <td class="num">55</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>WAT</b><span>Waters Corporation</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">460,88</td>
+  <td class="num">455,74</td>
+  <td class="num">459,66</td>
+  <td class="num">460,88</td>
+  <td class="num up">+4,6 %</td>
+  <td class="num">52</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>GPC</b><span>Genuine Parts Company</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">123,88</td>
+  <td class="num">121,81</td>
+  <td class="num">122,90</td>
+  <td class="num">124,00</td>
+  <td class="num up">+4,6 %</td>
+  <td class="num">51</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>GE</b><span>GE Aerospace</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">323,94</td>
+  <td class="num">322,02</td>
+  <td class="num">323,65</td>
+  <td class="num">323,94</td>
+  <td class="num up">+4,6 %</td>
+  <td class="num">53</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>OTIS</b><span>Otis Worldwide</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">77,21</td>
+  <td class="num">77,19</td>
+  <td class="num">77,08</td>
+  <td class="num">79,50</td>
+  <td class="num up">+4,5 %</td>
+  <td class="num">65</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>COR</b><span>Cencora</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">349,68</td>
+  <td class="num">348,22</td>
+  <td class="num">343,40</td>
+  <td class="num">354,34</td>
+  <td class="num up">+4,5 %</td>
+  <td class="num">60</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ALLE</b><span>Allegion</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">189,26</td>
+  <td class="num">188,70</td>
+  <td class="num">187,93</td>
+  <td class="num">191,77</td>
+  <td class="num up">+4,4 %</td>
+  <td class="num">63</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>VRSN</b><span>Verisign</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">313,95</td>
+  <td class="num">309,92</td>
+  <td class="num">309,52</td>
+  <td class="num">320,20</td>
+  <td class="num up">+4,3 %</td>
+  <td class="num">65</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>SCHW</b><span>Charles Schwab Corporation</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">92,37</td>
+  <td class="num">92,25</td>
+  <td class="num">91,31</td>
+  <td class="num">94,06</td>
+  <td class="num up">+4,3 %</td>
+  <td class="num">54</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>LYV</b><span>Live Nation Entertainment</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">180,88</td>
+  <td class="num">178,75</td>
+  <td class="num">178,00</td>
+  <td class="num">182,39</td>
+  <td class="num up">+4,2 %</td>
+  <td class="num">57</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>VMRK</b><span>Vivmark Residential</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">64,64</td>
+  <td class="num">63,89</td>
+  <td class="num">63,71</td>
+  <td class="num">65,56</td>
+  <td class="num up">+4,0 %</td>
+  <td class="num">61</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>HWM</b><span>Howmet Aerospace</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">217,41</td>
+  <td class="num">215,40</td>
+  <td class="num">214,60</td>
+  <td class="num">217,41</td>
+  <td class="num up">+3,9 %</td>
+  <td class="num">52</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>WELL</b><span>Welltower</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">245,14</td>
+  <td class="num">244,40</td>
+  <td class="num">242,63</td>
+  <td class="num">249,69</td>
+  <td class="num up">+3,9 %</td>
+  <td class="num">63</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>HLT</b><span>Hilton Worldwide</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">369,94</td>
+  <td class="num">367,44</td>
+  <td class="num">368,96</td>
+  <td class="num">369,94</td>
+  <td class="num up">+3,8 %</td>
+  <td class="num">58</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>FRT</b><span>Federal Realty Investment Trust</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">112,55</td>
+  <td class="num">112,11</td>
+  <td class="num">112,10</td>
+  <td class="num">114,49</td>
+  <td class="num up">+3,8 %</td>
+  <td class="num">61</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>VICI</b><span>Vici Properties</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">24,77</td>
+  <td class="num">24,58</td>
+  <td class="num">24,66</td>
+  <td class="num">25,12</td>
+  <td class="num up">+3,8 %</td>
+  <td class="num">59</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>UDR</b><span>UDR, Inc.</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">36,17</td>
+  <td class="num">36,03</td>
+  <td class="num">36,10</td>
+  <td class="num">36,77</td>
+  <td class="num up">+3,7 %</td>
+  <td class="num">60</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>PRU</b><span>Prudential Financial</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">122,07</td>
+  <td class="num">120,93</td>
+  <td class="num">121,10</td>
+  <td class="num">122,07</td>
+  <td class="num up">+3,7 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>TRV</b><span>Travelers Companies (The)</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">400,87</td>
+  <td class="num">397,75</td>
+  <td class="num">398,18</td>
+  <td class="num">407,29</td>
+  <td class="num up">+3,6 %</td>
+  <td class="num">62</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>MAR</b><span>Marriott International</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">421,01</td>
+  <td class="num">418,68</td>
+  <td class="num">418,83</td>
+  <td class="num">421,01</td>
+  <td class="num up">+3,5 %</td>
+  <td class="num">60</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>CF</b><span>CF Industries</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">119,50</td>
+  <td class="num">117,90</td>
+  <td class="num">118,94</td>
+  <td class="num">119,50</td>
+  <td class="num up">+3,4 %</td>
+  <td class="num">52</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>PGR</b><span>Progressive Corporation</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">235,68</td>
+  <td class="num">233,27</td>
+  <td class="num">231,89</td>
+  <td class="num">239,14</td>
+  <td class="num up">+3,3 %</td>
+  <td class="num">63</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>SOLV</b><span>Solventum</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">88,16</td>
+  <td class="num">87,16</td>
+  <td class="num">86,76</td>
+  <td class="num">87,30</td>
+  <td class="num up">+3,3 %</td>
+  <td class="num">51</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ERIE</b><span>Erie Indemnity</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">276,04</td>
+  <td class="num">272,79</td>
+  <td class="num">270,57</td>
+  <td class="num">280,35</td>
+  <td class="num up">+2,9 %</td>
+  <td class="num">62</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>REG</b><span>Regency Centers</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">75,52</td>
+  <td class="num">75,09</td>
+  <td class="num">75,40</td>
+  <td class="num">75,78</td>
+  <td class="num up">+2,9 %</td>
+  <td class="num">55</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>VTRS</b><span>Viatris</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">20,20</td>
+  <td class="num">20,13</td>
+  <td class="num">19,96</td>
+  <td class="num">20,20</td>
+  <td class="num up">+2,9 %</td>
+  <td class="num">59</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>PEP</b><span>PepsiCo</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">142,68</td>
+  <td class="num">142,44</td>
+  <td class="num">140,89</td>
+  <td class="num">144,60</td>
+  <td class="num up">+2,9 %</td>
+  <td class="num">60</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>AWK</b><span>American Water Works</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">150,40</td>
+  <td class="num">149,19</td>
+  <td class="num">148,20</td>
+  <td class="num">153,76</td>
+  <td class="num up">+2,8 %</td>
+  <td class="num">64</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>MO</b><span>Altria</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">76,89</td>
+  <td class="num">76,26</td>
+  <td class="num">76,70</td>
+  <td class="num">76,89</td>
+  <td class="num up">+2,7 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>KMB</b><span>Kimberly-Clark</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">108,70</td>
+  <td class="num">108,03</td>
+  <td class="num">108,48</td>
+  <td class="num">109,11</td>
+  <td class="num up">+2,6 %</td>
+  <td class="num">54</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>VTR</b><span>Ventas</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">88,59</td>
+  <td class="num">87,77</td>
+  <td class="num">88,16</td>
+  <td class="num">88,59</td>
+  <td class="num up">+2,4 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>EXC</b><span>Exelon</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">46,05</td>
+  <td class="num">45,85</td>
+  <td class="num">45,80</td>
+  <td class="num">46,66</td>
+  <td class="num up">+2,1 %</td>
+  <td class="num">64</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>SO</b><span>Southern Company</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">94,11</td>
+  <td class="num">93,62</td>
+  <td class="num">93,44</td>
+  <td class="num">95,04</td>
+  <td class="num up">+2,1 %</td>
+  <td class="num">61</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ABBV</b><span>AbbVie</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">300,28</td>
+  <td class="num">291,63</td>
+  <td class="num">291,22</td>
+  <td class="num">291,88</td>
+  <td class="num up">+2,0 %</td>
+  <td class="num">54</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>TECH</b><span>Bio-Techne</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">72,82</td>
+  <td class="num">72,74</td>
+  <td class="num">72,74</td>
+  <td class="num">72,82</td>
+  <td class="num up">+0,2 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>RCL</b><span>Royal Caribbean Group</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">318,27</td>
+  <td class="num">315,13</td>
+  <td class="num">318,07</td>
+  <td class="num">315,35</td>
+  <td class="num up">+6,4 %</td>
+  <td class="num">53</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>EFX</b><span>Equifax</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">185,68</td>
+  <td class="num">182,59</td>
+  <td class="num">185,54</td>
+  <td class="num">185,45</td>
+  <td class="num up">+4,7 %</td>
+  <td class="num">57</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ZTS</b><span>Zoetis</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">82,60</td>
+  <td class="num">82,41</td>
+  <td class="num">82,34</td>
+  <td class="num">82,45</td>
+  <td class="num up">+4,2 %</td>
+  <td class="num">53</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>BMY</b><span>Bristol Myers Squibb</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">62,02</td>
+  <td class="num">61,15</td>
+  <td class="num">61,75</td>
+  <td class="num">61,12</td>
+  <td class="num up">+3,9 %</td>
+  <td class="num">49</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ITW</b><span>Illinois Tool Works</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">283,75</td>
+  <td class="num">282,69</td>
+  <td class="num">283,71</td>
+  <td class="num">284,14</td>
+  <td class="num up">+3,9 %</td>
+  <td class="num">54</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>PWR</b><span>Quanta Services</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">609,00</td>
+  <td class="num">594,17</td>
+  <td class="num">594,17</td>
+  <td class="num">580,60</td>
+  <td class="num up">+3,9 %</td>
+  <td class="num">47</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>LLY</b><span>Lilly (Eli)</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">1.407,59</td>
+  <td class="num">1.400,85</td>
+  <td class="num">1.394,47</td>
+  <td class="num">1.392,38</td>
+  <td class="num up">+3,4 %</td>
+  <td class="num">56</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ATO</b><span>Atmos Energy</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">173,26</td>
+  <td class="num">172,32</td>
+  <td class="num">173,21</td>
+  <td class="num">173,16</td>
+  <td class="num up">+2,9 %</td>
+  <td class="num">56</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>FICO</b><span>Fair Isaac</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">723,35</td>
+  <td class="num">706,39</td>
+  <td class="num">707,98</td>
+  <td class="num">708,57</td>
+  <td class="num up">+2,1 %</td>
+  <td class="num">46</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>NEE</b><span>NextEra Energy</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">85,41</td>
+  <td class="num">84,62</td>
+  <td class="num">85,21</td>
+  <td class="num">84,95</td>
+  <td class="num up">+1,8 %</td>
+  <td class="num">55</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>KR</b><span>Kroger</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">70,12</td>
+  <td class="num">69,44</td>
+  <td class="num">68,50</td>
+  <td class="num">69,36</td>
+  <td class="num up">+1,3 %</td>
+  <td class="num">57</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>XYL</b><span>Xylem Inc.</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">96,75</td>
+  <td class="num">95,26</td>
+  <td class="num">95,43</td>
+  <td class="num">95,86</td>
+  <td class="num up">+1,3 %</td>
+  <td class="num">46</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>PTC</b><span>PTC Inc.</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">196,00</td>
+  <td class="num">195,95</td>
+  <td class="num">195,43</td>
+  <td class="num">196,85</td>
+  <td class="num up">+0,9 %</td>
+  <td class="num">72</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>MTD</b><span>Mettler Toledo</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">1.725,52</td>
+  <td class="num">1.724,58</td>
+  <td class="num">1.714,30</td>
+  <td class="num">1.680,49</td>
+  <td class="num up">+0,8 %</td>
+  <td class="num">50</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>J</b><span>Jacobs Solutions</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">157,53</td>
+  <td class="num">156,95</td>
+  <td class="num">155,46</td>
+  <td class="num">146,57</td>
+  <td class="num down">−2,7 %</td>
+  <td class="num">43</td>
+  <td><span class='pill down'>wieder darunter</span></td>
+</tr></tbody></table></div></details>
+</div>
+<div class="card climax-card">
+  <div class="card-head">
+    <h3>SMA 10 kreuzt SMA 21 von unten</h3>
+    <span class="muted">14 Kreuzungen · 14 zum Wochenschluss intakt · 503 Aktien geprüft</span>
+  </div>
+  <div class="table-scroll"><table class="climax-table"><thead><tr><th>Aktie</th><th>Kreuzung am</th><th class="num">SMA 10</th><th class="num">SMA 21</th>
+<th class="num" title="Abstand SMA 10 zu SMA 21 am Wochenschluss">Abstand</th><th class="num">Schluss</th>
+<th class="num">Woche</th><th class="num">RSI</th><th>Status</th></tr></thead><tbody>
+<tr class="">
+  <td class="stock"><b>GNRC</b><span>Generac</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">199,34</td>
+  <td class="num">195,33</td>
+  <td class="num up">+2,06 %</td>
+  <td class="num">219,17</td>
+  <td class="num up">+13,4 %</td>
+  <td class="num">60</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr class="">
+  <td class="stock"><b>OKTA</b><span>Okta, Inc.</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">194,32</td>
+  <td class="num">190,45</td>
+  <td class="num up">+2,03 %</td>
+  <td class="num">207,46</td>
+  <td class="num up">+8,4 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr class="pc-row">
+  <td class="stock"><b>AKAM <span class='pill pc'>Kurs ↑ SMA 10/20</span></b><span>Akamai Technologies</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">88,05</td>
+  <td class="num">87,14</td>
+  <td class="num up">+1,05 %</td>
+  <td class="num">90,62</td>
+  <td class="num up">+6,5 %</td>
+  <td class="num">51</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr class="">
+  <td class="stock"><b>FTNT</b><span>Fortinet</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">130,09</td>
+  <td class="num">128,80</td>
+  <td class="num up">+1,00 %</td>
+  <td class="num">139,48</td>
+  <td class="num up">+12,0 %</td>
+  <td class="num">50</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr class="">
+  <td class="stock"><b>CSGP</b><span>CoStar Group</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">31,28</td>
+  <td class="num">31,02</td>
+  <td class="num up">+0,84 %</td>
+  <td class="num">34,92</td>
+  <td class="num up">+17,9 %</td>
+  <td class="num">64</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr class="pc-row">
+  <td class="stock"><b>RMD <span class='pill pc'>Kurs ↑ SMA 10/20</span></b><span>ResMed</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">240,21</td>
+  <td class="num">238,44</td>
+  <td class="num up">+0,74 %</td>
+  <td class="num">242,92</td>
+  <td class="num up">+3,1 %</td>
+  <td class="num">55</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr class="">
+  <td class="stock"><b>SYY</b><span>Sysco</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">79,22</td>
+  <td class="num">78,65</td>
+  <td class="num up">+0,72 %</td>
+  <td class="num">83,31</td>
+  <td class="num up">+6,6 %</td>
+  <td class="num">63</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr class="">
+  <td class="stock"><b>PANW</b><span>Palo Alto Networks</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">342,19</td>
+  <td class="num">341,01</td>
+  <td class="num up">+0,35 %</td>
+  <td class="num">366,76</td>
+  <td class="num up">+6,8 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr class="pc-row">
+  <td class="stock"><b>NOC <span class='pill pc'>Kurs ↑ SMA 10/20</span></b><span>Northrop Grumman</span></td>
+  <td>Di, 24.11.</td>
+  <td class="num">547,92</td>
+  <td class="num">546,10</td>
+  <td class="num up">+0,33 %</td>
+  <td class="num">561,47</td>
+  <td class="num up">+5,1 %</td>
+  <td class="num">61</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr class="pc-row">
+  <td class="stock"><b>DXCM <span class='pill pc'>Kurs ↑ SMA 10/20</span></b><span>Dexcom</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">82,61</td>
+  <td class="num">82,43</td>
+  <td class="num up">+0,21 %</td>
+  <td class="num">85,15</td>
+  <td class="num up">+7,3 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr class="pc-row">
+  <td class="stock"><b>ODFL <span class='pill pc'>Kurs ↑ SMA 10/20</span></b><span>Old Dominion</span></td>
+  <td>Mi, 25.11.</td>
+  <td class="num">172,92</td>
+  <td class="num">172,57</td>
+  <td class="num up">+0,20 %</td>
+  <td class="num">176,01</td>
+  <td class="num up">+4,7 %</td>
+  <td class="num">51</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr class="pc-row">
+  <td class="stock"><b>HPQ <span class='pill pc'>Kurs ↑ SMA 10/20</span></b><span>HP Inc.</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">29,12</td>
+  <td class="num">29,09</td>
+  <td class="num up">+0,10 %</td>
+  <td class="num">32,15</td>
+  <td class="num up">+15,0 %</td>
+  <td class="num">61</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr class="pc-row">
+  <td class="stock"><b>SYK <span class='pill pc'>Kurs ↑ SMA 10/20</span></b><span>Stryker Corporation</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">318,65</td>
+  <td class="num">318,54</td>
+  <td class="num up">+0,04 %</td>
+  <td class="num">334,27</td>
+  <td class="num up">+7,8 %</td>
+  <td class="num">64</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr class="pc-row">
+  <td class="stock"><b>A <span class='pill pc'>Kurs ↑ SMA 10/20</span></b><span>Agilent Technologies</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">176,02</td>
+  <td class="num">175,97</td>
+  <td class="num up">+0,03 %</td>
+  <td class="num">180,05</td>
+  <td class="num up">+5,7 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr></tbody></table></div>
+</div></div><div class="index-block"><h3 class="index-title">DAX</h3>
+<div class="card climax-card pc-card">
+  <div class="card-head">
+    <h3>Kurs kreuzt SMA 10 und SMA 20 von unten</h3>
+    <span class="muted">6 Aktien · Vortag unter beiden Linien, Schluss über beiden</span>
+  </div>
+  <div class="table-scroll"><table class="climax-table"><thead><tr><th>Aktie</th><th>Durchbruch am</th><th class="num">Schluss am Tag</th>
+<th class="num">SMA 10</th><th class="num">SMA 20</th><th class="num">Schluss Woche</th><th class="num">Woche</th>
+<th class="num">RSI</th><th>Status</th></tr></thead><tbody>
+<tr>
+  <td class="stock"><b>BMW.DE</b><span>BMW</span></td>
+  <td>Do, 26.11.</td>
+  <td class="num">57,72</td>
+  <td class="num">55,31</td>
+  <td class="num">57,07</td>
+  <td class="num">58,66</td>
+  <td class="num up">+9,7 %</td>
+  <td class="num">59</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>VOW3.DE</b><span>Volkswagen Group</span></td>
+  <td>Do, 26.11.</td>
+  <td class="num">68,24</td>
+  <td class="num">65,32</td>
+  <td class="num">67,52</td>
+  <td class="num">68,60</td>
+  <td class="num up">+9,5 %</td>
+  <td class="num">53</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>MTX.DE</b><span>MTU Aero Engines</span></td>
+  <td>Fr, 27.11.</td>
+  <td class="num">353,90</td>
+  <td class="num">344,97</td>
+  <td class="num">347,45</td>
+  <td class="num">353,90</td>
+  <td class="num up">+6,1 %</td>
+  <td class="num">55</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>DTG.DE</b><span>Daimler Truck</span></td>
+  <td>Do, 26.11.</td>
+  <td class="num">42,15</td>
+  <td class="num">41,54</td>
+  <td class="num">41,49</td>
+  <td class="num">43,00</td>
+  <td class="num up">+6,1 %</td>
+  <td class="num">58</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>ADS.DE</b><span>Adidas</span></td>
+  <td>Do, 26.11.</td>
+  <td class="num">173,75</td>
+  <td class="num">171,98</td>
+  <td class="num">173,53</td>
+  <td class="num">173,85</td>
+  <td class="num up">+5,4 %</td>
+  <td class="num">58</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr>
+<tr>
+  <td class="stock"><b>MRK.DE</b><span>Merck</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">149,50</td>
+  <td class="num">149,30</td>
+  <td class="num">149,15</td>
+  <td class="num">150,75</td>
+  <td class="num up">+2,9 %</td>
+  <td class="num">58</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr></tbody></table></div>
+</div>
+<div class="card climax-card">
+  <div class="card-head">
+    <h3>SMA 10 kreuzt SMA 21 von unten</h3>
+    <span class="muted">1 Kreuzungen · 1 zum Wochenschluss intakt · 40 Aktien geprüft</span>
+  </div>
+  <div class="table-scroll"><table class="climax-table"><thead><tr><th>Aktie</th><th>Kreuzung am</th><th class="num">SMA 10</th><th class="num">SMA 21</th>
+<th class="num" title="Abstand SMA 10 zu SMA 21 am Wochenschluss">Abstand</th><th class="num">Schluss</th>
+<th class="num">Woche</th><th class="num">RSI</th><th>Status</th></tr></thead><tbody>
+<tr class="">
+  <td class="stock"><b>SY1.DE</b><span>Symrise</span></td>
+  <td>Mo, 23.11.</td>
+  <td class="num">95,86</td>
+  <td class="num">95,61</td>
+  <td class="num up">+0,26 %</td>
+  <td class="num">97,50</td>
+  <td class="num up">+3,2 %</td>
+  <td class="num">56</td>
+  <td><span class='pill up'>darüber</span></td>
+</tr></tbody></table></div>
+</div></div>
+</section>
+</div><div class="tab-panel" id="smi" role="tabpanel">
+<section>
+  <div class="section-head">
+    <h2>Stochastic Momentum Index · oversold und dreht hoch</h2>
+    <p class="muted">Aktien aus S&amp;P 500 und DAX, je Index getrennt, deren SMI sowohl auf Monatskerzen als auch auf Wochenkerzen unter
+    -40 liegt und deren Wochen-SMI bereits über seiner Signallinie steht. Das Momentum dreht also
+    nach oben. Fallende Werte sind nicht gelistet. Einstellungen: %K 10, %D 3, EMA 3. Die Monatskerze läuft
+    noch und zählt mit ihrem Stand zum 27.11.2026. Sortiert nach Wochen-SMI, der tiefste Wert
+    zuerst. Unter jedem Index stehen alle Aktien mit Monat und Woche oversold, auch fallende.</p>
+  </div>
+  
+<div class="index-block">
+  <h3 class="index-title">S&amp;P 500</h3>
+  <div class="tiles">
+<div class="tile"><div class="tile-label">Monat oversold</div><div class="tile-value">83</div>
+<div class="tile-sub">SMI Monatskerzen &lt; -40</div></div>
+<div class="tile"><div class="tile-label">Woche oversold</div><div class="tile-value">126</div>
+<div class="tile-sub">SMI Wochenkerzen &lt; -40</div></div>
+<div class="tile"><div class="tile-label">Beides oversold</div><div class="tile-value">29</div>
+<div class="tile-sub">davon 15 drehen hoch (Liste unten)</div></div>
+<div class="tile"><div class="tile-label">Geprüft</div><div class="tile-value">503</div>
+<div class="tile-sub">von 503 Aktien</div></div></div>
+  <div class="card climax-card">
+    <div class="card-head"><h3>Oversold und dreht hoch</h3>
+      <span class="muted">15 Aktien oversold mit Aufwärtsdrehung</span></div>
+    <div class="table-scroll"><table class="climax-table"><thead><tr><th>Aktie</th><th class="num">SMI Monat</th><th class="num">Signal Monat</th>
+<th class="num">SMI Woche</th><th class="num">Signal Woche</th>
+<th class="num" title="Wochen-SMI minus Signallinie: wie deutlich das Momentum nach oben dreht">Vorsprung</th><th class="num">Schluss</th>
+<th class="num">Woche</th><th class="num">RSI</th></tr></thead><tbody>
+<tr>
+  <td class="stock"><b>ALB</b><span>Albemarle Corporation</span></td>
+  <td class="num down">-68,4</td>
+  <td class="num">-48,7</td>
+  <td class="num down">-81,7</td>
+  <td class="num">-83,1</td>
+  <td class="num up">1,4</td>
+  <td class="num">82,93</td>
+  <td class="num up">+4,1 %</td>
+  <td class="num">35</td>
+</tr>
+<tr>
+  <td class="stock"><b>CMI</b><span>Cummins</span></td>
+  <td class="num down">-44,3</td>
+  <td class="num">-16,9</td>
+  <td class="num down">-81,4</td>
+  <td class="num">-83,8</td>
+  <td class="num up">2,4</td>
+  <td class="num">431,16</td>
+  <td class="num up">+6,8 %</td>
+  <td class="num">39</td>
+</tr>
+<tr>
+  <td class="stock"><b>NFLX</b><span>Netflix</span></td>
+  <td class="num down">-77,8</td>
+  <td class="num">-72,6</td>
+  <td class="num down">-81,4</td>
+  <td class="num">-81,5</td>
+  <td class="num up">0,1</td>
+  <td class="num">60,93</td>
+  <td class="num up">+7,4 %</td>
+  <td class="num">45</td>
+</tr>
+<tr>
+  <td class="stock"><b>APTV</b><span>Aptiv</span></td>
+  <td class="num down">-87,1</td>
+  <td class="num">-79,9</td>
+  <td class="num down">-76,8</td>
+  <td class="num">-79,4</td>
+  <td class="num up">2,6</td>
+  <td class="num">38,09</td>
+  <td class="num up">+7,8 %</td>
+  <td class="num">42</td>
+</tr>
+<tr>
+  <td class="stock"><b>BA</b><span>Boeing</span></td>
+  <td class="num down">-59,0</td>
+  <td class="num">-41,7</td>
+  <td class="num down">-74,9</td>
+  <td class="num">-75,6</td>
+  <td class="num up">0,7</td>
+  <td class="num">167,24</td>
+  <td class="num up">+7,3 %</td>
+  <td class="num">44</td>
+</tr>
+<tr>
+  <td class="stock"><b>BKNG</b><span>Booking Holdings</span></td>
+  <td class="num down">-54,9</td>
+  <td class="num">-41,9</td>
+  <td class="num down">-69,4</td>
+  <td class="num">-71,0</td>
+  <td class="num up">1,6</td>
+  <td class="num">150,39</td>
+  <td class="num up">+3,8 %</td>
+  <td class="num">43</td>
+</tr>
+<tr>
+  <td class="stock"><b>AKAM</b><span>Akamai Technologies</span></td>
+  <td class="num down">-45,0</td>
+  <td class="num">-28,6</td>
+  <td class="num down">-64,6</td>
+  <td class="num">-67,1</td>
+  <td class="num up">2,5</td>
+  <td class="num">90,62</td>
+  <td class="num up">+6,5 %</td>
+  <td class="num">51</td>
+</tr>
+<tr>
+  <td class="stock"><b>HUBB</b><span>Hubbell Incorporated</span></td>
+  <td class="num down">-50,6</td>
+  <td class="num">-34,6</td>
+  <td class="num down">-57,2</td>
+  <td class="num">-57,9</td>
+  <td class="num up">0,7</td>
+  <td class="num">434,01</td>
+  <td class="num up">+7,5 %</td>
+  <td class="num">49</td>
+</tr>
+<tr>
+  <td class="stock"><b>ARE</b><span>Alexandria Real Estate Equities</span></td>
+  <td class="num down">-47,1</td>
+  <td class="num">-47,0</td>
+  <td class="num down">-55,8</td>
+  <td class="num">-57,2</td>
+  <td class="num up">1,5</td>
+  <td class="num">43,37</td>
+  <td class="num up">+7,9 %</td>
+  <td class="num">50</td>
+</tr>
+<tr>
+  <td class="stock"><b>F</b><span>Ford Motor Company</span></td>
+  <td class="num down">-45,2</td>
+  <td class="num">-30,6</td>
+  <td class="num down">-54,8</td>
+  <td class="num">-60,7</td>
+  <td class="num up">5,9</td>
+  <td class="num">12,33</td>
+  <td class="num up">+10,4 %</td>
+  <td class="num">56</td>
+</tr>
+<tr>
+  <td class="stock"><b>CARR</b><span>Carrier Global</span></td>
+  <td class="num down">-49,6</td>
+  <td class="num">-36,7</td>
+  <td class="num down">-54,6</td>
+  <td class="num">-63,1</td>
+  <td class="num up">8,5</td>
+  <td class="num">54,55</td>
+  <td class="num up">+9,2 %</td>
+  <td class="num">53</td>
+</tr>
+<tr>
+  <td class="stock"><b>MAA</b><span>Mid-America Apartment Communities</span></td>
+  <td class="num down">-60,0</td>
+  <td class="num">-51,2</td>
+  <td class="num down">-53,8</td>
+  <td class="num">-58,1</td>
+  <td class="num up">4,3</td>
+  <td class="num">117,49</td>
+  <td class="num up">+4,1 %</td>
+  <td class="num">51</td>
+</tr>
+<tr>
+  <td class="stock"><b>UBER</b><span>Uber</span></td>
+  <td class="num down">-70,5</td>
+  <td class="num">-68,2</td>
+  <td class="num down">-51,5</td>
+  <td class="num">-54,1</td>
+  <td class="num up">2,6</td>
+  <td class="num">66,63</td>
+  <td class="num up">+5,0 %</td>
+  <td class="num">46</td>
+</tr>
+<tr>
+  <td class="stock"><b>FICO</b><span>Fair Isaac</span></td>
+  <td class="num down">-72,2</td>
+  <td class="num">-67,7</td>
+  <td class="num down">-46,3</td>
+  <td class="num">-48,7</td>
+  <td class="num up">2,4</td>
+  <td class="num">708,57</td>
+  <td class="num up">+2,1 %</td>
+  <td class="num">46</td>
+</tr>
+<tr>
+  <td class="stock"><b>AVGO</b><span>Broadcom</span></td>
+  <td class="num down">-41,5</td>
+  <td class="num">-25,4</td>
+  <td class="num down">-45,8</td>
+  <td class="num">-52,6</td>
+  <td class="num up">6,8</td>
+  <td class="num">312,34</td>
+  <td class="num up">+2,6 %</td>
+  <td class="num">45</td>
+</tr></tbody></table></div>
+  </div>
+  <p class="muted"><b>Beides oversold:</b> COIN, RDDT, ALB, CMI, NFLX, APTV, TPL, BA, SKYD, FIS, ORCL, FSLR, BKNG, AKAM, HUBB, VST, ARE, ON, F, CARR, MAA, CEG, UBER, HBAN, CPT, FICO, AVGO, SRE, EXE</p>
+</div>
+<div class="index-block">
+  <h3 class="index-title">DAX</h3>
+  <div class="tiles">
+<div class="tile"><div class="tile-label">Monat oversold</div><div class="tile-value">9</div>
+<div class="tile-sub">SMI Monatskerzen &lt; -40</div></div>
+<div class="tile"><div class="tile-label">Woche oversold</div><div class="tile-value">9</div>
+<div class="tile-sub">SMI Wochenkerzen &lt; -40</div></div>
+<div class="tile"><div class="tile-label">Beides oversold</div><div class="tile-value">4</div>
+<div class="tile-sub">davon 2 drehen hoch (Liste unten)</div></div>
+<div class="tile"><div class="tile-label">Geprüft</div><div class="tile-value">40</div>
+<div class="tile-sub">von 40 Aktien</div></div></div>
+  <div class="card climax-card">
+    <div class="card-head"><h3>Oversold und dreht hoch</h3>
+      <span class="muted">2 Aktien oversold mit Aufwärtsdrehung</span></div>
+    <div class="table-scroll"><table class="climax-table"><thead><tr><th>Aktie</th><th class="num">SMI Monat</th><th class="num">Signal Monat</th>
+<th class="num">SMI Woche</th><th class="num">Signal Woche</th>
+<th class="num" title="Wochen-SMI minus Signallinie: wie deutlich das Momentum nach oben dreht">Vorsprung</th><th class="num">Schluss</th>
+<th class="num">Woche</th><th class="num">RSI</th></tr></thead><tbody>
+<tr>
+  <td class="stock"><b>PAH3.DE</b><span>Porsche SE</span></td>
+  <td class="num down">-79,4</td>
+  <td class="num">-79,4</td>
+  <td class="num down">-65,9</td>
+  <td class="num">-68,8</td>
+  <td class="num up">3,0</td>
+  <td class="num">24,28</td>
+  <td class="num up">+9,0 %</td>
+  <td class="num">49</td>
+</tr>
+<tr>
+  <td class="stock"><b>VOW3.DE</b><span>Volkswagen Group</span></td>
+  <td class="num down">-75,7</td>
+  <td class="num">-73,5</td>
+  <td class="num down">-64,4</td>
+  <td class="num">-67,5</td>
+  <td class="num up">3,1</td>
+  <td class="num">68,60</td>
+  <td class="num up">+9,5 %</td>
+  <td class="num">53</td>
+</tr></tbody></table></div>
+  </div>
+  <p class="muted"><b>Beides oversold:</b> RHM.DE, MBG.DE, PAH3.DE, VOW3.DE</p>
+</div>
+</section>
+</div><div class="tab-panel" id="chance-risk" role="tabpanel">
+<section>
+  <div class="section-head">
+    <h2>Chance/Risiko</h2>
+    <p class="muted">Wie gut waren die Signale dieses Berichts in der Vergangenheit, und wie steht das
+    Chance-Risiko-Verhältnis der Aktien aus dem Reiter Highlights? S&amp;P 500 und DAX getrennt.</p>
+  </div>
+  
+<div class="index-block">
+  <h3 class="index-title">S&amp;P 500</h3>
+  <div class="card climax-card">
+    <div class="card-head"><h3>Backtest · Stop Loss 10 % oder 30 Tage danach</h3>
+      <span class="muted">S&amp;P 500-Aktien, Tagesdaten seit 29.11.2021</span></div>
+    <div class="table-scroll"><table class="climax-table bt-table"><thead><tr><th>Signal</th><th class="num">Fälle</th><th class="num">Trefferquote</th>
+<th class="num">Ø Gewinn</th><th class="num">Ø Verlust</th><th class="num">Erwartungswert</th>
+<th class="num" title="Anteil der Trades, die der Trailing Stop beendet hat">Ausgestoppt</th>
+<th class="num" title="Mittlere Haltedauer in Handelstagen">Ø Tage</th>
+<th class="num" title="Erwartungswert minus Basis">vs. Basis</th>
+<th class="num" title="Mittlere Rendite minus S&amp;P 500-Rendite im selben Zeitraum">vs. S&amp;P 500</th></tr></thead><tbody>
+<tr class="">
+  <td><b>SMA 10 kreuzt SMA 21</b></td>
+  <td class="num">15.496</td>
+  <td class="num">48,3 %</td>
+  <td class="num up">+9,3 %</td>
+  <td class="num down">−6,6 %</td>
+  <td class="num up"><b>+1,09 %</b></td>
+  <td class="num">45 %</td>
+  <td class="num">23</td>
+  <td class='num up'>+0,19 %</td>
+  <td class="num up">+0,03 %</td>
+</tr>
+<tr class="">
+  <td><b>Kurs kreuzt SMA 10 und SMA 20</b></td>
+  <td class="num">16.518</td>
+  <td class="num">47,5 %</td>
+  <td class="num up">+9,3 %</td>
+  <td class="num down">−6,4 %</td>
+  <td class="num up"><b>+1,07 %</b></td>
+  <td class="num">45 %</td>
+  <td class="num">23</td>
+  <td class='num up'>+0,17 %</td>
+  <td class="num down">−0,02 %</td>
+</tr>
+<tr class="">
+  <td><b>SMI oversold dreht hoch</b></td>
+  <td class="num">1.066</td>
+  <td class="num">53,3 %</td>
+  <td class="num up">+10,9 %</td>
+  <td class="num down">−7,3 %</td>
+  <td class="num up"><b>+2,36 %</b></td>
+  <td class="num">48 %</td>
+  <td class="num">22</td>
+  <td class='num up'>+1,46 %</td>
+  <td class="num up">+0,36 %</td>
+</tr>
+<tr class="">
+  <td><b>Selling Climax</b></td>
+  <td class="num">1.000</td>
+  <td class="num">56,4 %</td>
+  <td class="num up">+11,0 %</td>
+  <td class="num down">−6,8 %</td>
+  <td class="num up"><b>+3,27 %</b></td>
+  <td class="num">43 %</td>
+  <td class="num">24</td>
+  <td class='num up'>+2,38 %</td>
+  <td class="num up">+0,72 %</td>
+</tr>
+<tr class="base-row">
+  <td><b>Basis: jede Aktie, jede Woche</b></td>
+  <td class="num">126.059</td>
+  <td class="num">47,1 %</td>
+  <td class="num up">+9,1 %</td>
+  <td class="num down">−6,4 %</td>
+  <td class="num up"><b>+0,89 %</b></td>
+  <td class="num">46 %</td>
+  <td class="num">23</td>
+  <td class="num muted">–</td>
+  <td class="num down">−0,09 %</td>
+</tr></tbody></table></div>
+    <p class="muted footnote-in">Kauf zum Schlusskurs am Signaltag. Verkauf, sobald der Kurs
+    10 % unter seinen höchsten Schlusskurs seit dem Kauf fällt (Trailing Stop, ausgeführt zum
+    Stopp oder zur Eröffnung, wenn sie tiefer liegt), spätestens zum Schluss nach 30 Handelstagen.
+    Erwartungswert = Trefferquote × Ø Gewinn − Verlustquote × Ø Verlust, also die mittlere Rendite je Trade.
+    „vs. Basis“ vergleicht mit einer zufälligen Aktie in einer zufälligen Woche, „vs. S&amp;P 500“ mit dem Index
+    im selben Zeitraum. Grundlage ist die heutige Indexzusammensetzung; Kosten sind nicht berücksichtigt. Der
+    Backtest ist ein Anhaltspunkt, keine Prognose.</p>
+  </div>
+
+  <div class="card climax-card">
+    <div class="card-head"><h3>Aktien aus den Highlights</h3>
+      <span class="muted">Top 10 und Selling-Climax-Aktien · # = Platz im Highlight-Score</span></div>
+    <div class="table-scroll"><table class="climax-table hl-cr-table"><thead><tr><th>#</th><th>Aktie</th><th>Signale</th><th class="num">Schluss</th>
+<th class="num" title="Schluss − 2 × ATR(14)">Stopp</th>
+<th class="num" title="Höchstes Hoch der letzten 3 Monate, mindestens Schluss + 3 × ATR">Ziel</th>
+<th class="num">Chance</th><th class="num">Risiko</th><th class="num" title="Chance ÷ Risiko">CRV</th>
+<th class="num" title="RS-Rating 1–99 im S&amp;P 500">RS</th><th class="num">12 Monate</th></tr></thead><tbody>
+<tr class="sc-row">
+  <td class="rk">#1</td>
+  <td class="stock"><b>EXE</b><span>Expand Energy</span></td>
+  <td class="sigs"><span class='pill sig-pc'>Kurs ↑ SMA 10/20</span><span class='pill sig-sc'>Selling Climax</span></td>
+  <td class="num">87,45</td>
+  <td class="num">82,40</td>
+  <td class="num">100,14</td>
+  <td class="num up">+14,5 %</td>
+  <td class="num down">−5,8 %</td>
+  <td class="num up"><b>2,5</b></td>
+  <td class="num down"><b>11</b></td>
+  <td class="num down">−24,6 %</td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">#2</td>
+  <td class="stock"><b>IP</b><span>International Paper</span></td>
+  <td class="sigs"><span class='pill sig-sc'>Selling Climax</span></td>
+  <td class="num">34,29</td>
+  <td class="num">31,21</td>
+  <td class="num">39,20</td>
+  <td class="num up">+14,3 %</td>
+  <td class="num down">−9,0 %</td>
+  <td class="num "><b>1,6</b></td>
+  <td class="num down"><b>15</b></td>
+  <td class="num down">−12,4 %</td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">#3</td>
+  <td class="stock"><b>MAA</b><span>Mid-America Apartment Communities</span></td>
+  <td class="sigs"><span class='pill sig-smi'>SMI ↑</span><span class='pill sig-sc'>Selling Climax</span></td>
+  <td class="num">117,49</td>
+  <td class="num">112,61</td>
+  <td class="num">130,02</td>
+  <td class="num up">+10,7 %</td>
+  <td class="num down">−4,2 %</td>
+  <td class="num up"><b>2,6</b></td>
+  <td class="num down"><b>16</b></td>
+  <td class="num down">−13,0 %</td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">#4</td>
+  <td class="stock"><b>CMI</b><span>Cummins</span></td>
+  <td class="sigs"><span class='pill sig-smi'>SMI ↑</span><span class='pill sig-sc'>Selling Climax</span></td>
+  <td class="num">431,16</td>
+  <td class="num">397,58</td>
+  <td class="num">570,45</td>
+  <td class="num up">+32,3 %</td>
+  <td class="num down">−7,8 %</td>
+  <td class="num up"><b>4,1</b></td>
+  <td class="num down"><b>5</b></td>
+  <td class="num down">−12,9 %</td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">#5</td>
+  <td class="stock"><b>NVR</b><span>NVR, Inc.</span></td>
+  <td class="sigs"><span class='pill sig-sc'>Selling Climax</span></td>
+  <td class="num">6.034,41</td>
+  <td class="num">5.606,04</td>
+  <td class="num">6.676,97 <span class='muted' title='Nahe am 3-Monats-Hoch: Ziel = Schluss + 3 × ATR'>ATR</span></td>
+  <td class="num up">+10,6 %</td>
+  <td class="num down">−7,1 %</td>
+  <td class="num "><b>1,5</b></td>
+  <td class="num down"><b>17</b></td>
+  <td class="num down">−19,0 %</td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">#6</td>
+  <td class="stock"><b>CPT</b><span>Camden Property Trust</span></td>
+  <td class="sigs"><span class='pill sig-sc'>Selling Climax</span></td>
+  <td class="num">98,95</td>
+  <td class="num">94,76</td>
+  <td class="num">106,61</td>
+  <td class="num up">+7,7 %</td>
+  <td class="num down">−4,2 %</td>
+  <td class="num "><b>1,8</b></td>
+  <td class="num down"><b>21</b></td>
+  <td class="num down">−6,8 %</td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">#7</td>
+  <td class="stock"><b>BKNG</b><span>Booking Holdings</span></td>
+  <td class="sigs"><span class='pill sig-smi'>SMI ↑</span><span class='pill sig-sc'>Selling Climax</span></td>
+  <td class="num">150,39</td>
+  <td class="num">138,68</td>
+  <td class="num">203,98</td>
+  <td class="num up">+35,6 %</td>
+  <td class="num down">−7,8 %</td>
+  <td class="num up"><b>4,6</b></td>
+  <td class="num down"><b>8</b></td>
+  <td class="num down">−23,4 %</td>
+</tr>
+<tr class="">
+  <td class="rk">#8</td>
+  <td class="stock"><b>PCAR</b><span>Paccar</span></td>
+  <td class="sigs"><span class='pill sig-pc'>Kurs ↑ SMA 10/20</span></td>
+  <td class="num">109,97</td>
+  <td class="num">103,82</td>
+  <td class="num">126,49</td>
+  <td class="num up">+15,0 %</td>
+  <td class="num down">−5,6 %</td>
+  <td class="num up"><b>2,7</b></td>
+  <td class="num down"><b>22</b></td>
+  <td class="num up">+4,8 %</td>
+</tr>
+<tr class="">
+  <td class="rk">#9</td>
+  <td class="stock"><b>MGM</b><span>MGM Resorts</span></td>
+  <td class="sigs"></td>
+  <td class="num">35,29</td>
+  <td class="num">33,12</td>
+  <td class="num">42,36</td>
+  <td class="num up">+20,0 %</td>
+  <td class="num down">−6,1 %</td>
+  <td class="num up"><b>3,3</b></td>
+  <td class="num down"><b>16</b></td>
+  <td class="num up">+3,4 %</td>
+</tr>
+<tr class="">
+  <td class="rk">#10</td>
+  <td class="stock"><b>AXON</b><span>Axon Enterprise</span></td>
+  <td class="sigs"></td>
+  <td class="num">363,48</td>
+  <td class="num">315,11</td>
+  <td class="num">597,49</td>
+  <td class="num up">+64,4 %</td>
+  <td class="num down">−13,3 %</td>
+  <td class="num up"><b>4,8</b></td>
+  <td class="num down"><b>3</b></td>
+  <td class="num down">−31,3 %</td>
+</tr></tbody></table></div>
+    <p class="muted footnote-in">Stopp = Schluss − 2 × ATR(14). Ziel = nächster Widerstand,
+    das höchste Hoch der letzten 3 Monate; liegt es näher als 3 × ATR, gilt Schluss +
+    3 × ATR („ATR“). CRV grün ab 2, rot unter 1. RS-Rating: gewichtete Performance über
+    3/6/9/12 Monate als Rang 1–99 im S&amp;P 500. Der S&amp;P 500 selbst: +7,9 % in 12 Monaten.</p>
+  </div>
+</div>
+<div class="index-block">
+  <h3 class="index-title">DAX</h3>
+  <div class="card climax-card">
+    <div class="card-head"><h3>Backtest · Stop Loss 10 % oder 30 Tage danach</h3>
+      <span class="muted">DAX-Aktien, Tagesdaten seit 29.11.2021</span></div>
+    <div class="table-scroll"><table class="climax-table bt-table"><thead><tr><th>Signal</th><th class="num">Fälle</th><th class="num">Trefferquote</th>
+<th class="num">Ø Gewinn</th><th class="num">Ø Verlust</th><th class="num">Erwartungswert</th>
+<th class="num" title="Anteil der Trades, die der Trailing Stop beendet hat">Ausgestoppt</th>
+<th class="num" title="Mittlere Haltedauer in Handelstagen">Ø Tage</th>
+<th class="num" title="Erwartungswert minus Basis">vs. Basis</th>
+<th class="num" title="Mittlere Rendite minus DAX-Rendite im selben Zeitraum">vs. DAX</th></tr></thead><tbody>
+<tr class="">
+  <td><b>SMA 10 kreuzt SMA 21</b></td>
+  <td class="num">1.259</td>
+  <td class="num">46,8 %</td>
+  <td class="num up">+8,4 %</td>
+  <td class="num down">−6,7 %</td>
+  <td class="num up"><b>+0,38 %</b></td>
+  <td class="num">44 %</td>
+  <td class="num">24</td>
+  <td class='num down'>−0,15 %</td>
+  <td class="num down">−0,53 %</td>
+</tr>
+<tr class="">
+  <td><b>Kurs kreuzt SMA 10 und SMA 20</b></td>
+  <td class="num">1.351</td>
+  <td class="num">46,6 %</td>
+  <td class="num up">+8,2 %</td>
+  <td class="num down">−6,5 %</td>
+  <td class="num up"><b>+0,36 %</b></td>
+  <td class="num">44 %</td>
+  <td class="num">24</td>
+  <td class='num down'>−0,17 %</td>
+  <td class="num down">−0,15 %</td>
+</tr>
+<tr class="">
+  <td><b>SMI oversold dreht hoch</b></td>
+  <td class="num">88</td>
+  <td class="num">58,0 %</td>
+  <td class="num up">+10,3 %</td>
+  <td class="num down">−7,0 %</td>
+  <td class="num up"><b>+3,01 %</b></td>
+  <td class="num">44 %</td>
+  <td class="num">23</td>
+  <td class='num up'>+2,47 %</td>
+  <td class="num down">−0,53 %</td>
+</tr>
+<tr class="">
+  <td><b>Selling Climax</b></td>
+  <td class="num">94</td>
+  <td class="num">53,2 %</td>
+  <td class="num up">+9,1 %</td>
+  <td class="num down">−5,3 %</td>
+  <td class="num up"><b>+2,36 %</b></td>
+  <td class="num">41 %</td>
+  <td class="num">25</td>
+  <td class='num up'>+1,83 %</td>
+  <td class="num down">−2,19 %</td>
+</tr>
+<tr class="base-row">
+  <td><b>Basis: jede Aktie, jede Woche</b></td>
+  <td class="num">10.199</td>
+  <td class="num">46,6 %</td>
+  <td class="num up">+8,3 %</td>
+  <td class="num down">−6,3 %</td>
+  <td class="num up"><b>+0,53 %</b></td>
+  <td class="num">43 %</td>
+  <td class="num">24</td>
+  <td class="num muted">–</td>
+  <td class="num down">−0,41 %</td>
+</tr></tbody></table></div>
+    <p class="muted footnote-in">Kauf zum Schlusskurs am Signaltag. Verkauf, sobald der Kurs
+    10 % unter seinen höchsten Schlusskurs seit dem Kauf fällt (Trailing Stop, ausgeführt zum
+    Stopp oder zur Eröffnung, wenn sie tiefer liegt), spätestens zum Schluss nach 30 Handelstagen.
+    Erwartungswert = Trefferquote × Ø Gewinn − Verlustquote × Ø Verlust, also die mittlere Rendite je Trade.
+    „vs. Basis“ vergleicht mit einer zufälligen Aktie in einer zufälligen Woche, „vs. DAX“ mit dem Index
+    im selben Zeitraum. Grundlage ist die heutige Indexzusammensetzung; Kosten sind nicht berücksichtigt. Der
+    Backtest ist ein Anhaltspunkt, keine Prognose.</p>
+  </div>
+
+  <div class="card climax-card">
+    <div class="card-head"><h3>Aktien aus den Highlights</h3>
+      <span class="muted">Top 10 und Selling-Climax-Aktien · # = Platz im Highlight-Score</span></div>
+    <div class="table-scroll"><table class="climax-table hl-cr-table"><thead><tr><th>#</th><th>Aktie</th><th>Signale</th><th class="num">Schluss</th>
+<th class="num" title="Schluss − 2 × ATR(14)">Stopp</th>
+<th class="num" title="Höchstes Hoch der letzten 3 Monate, mindestens Schluss + 3 × ATR">Ziel</th>
+<th class="num">Chance</th><th class="num">Risiko</th><th class="num" title="Chance ÷ Risiko">CRV</th>
+<th class="num" title="RS-Rating 1–99 im DAX">RS</th><th class="num">12 Monate</th></tr></thead><tbody>
+<tr class="sc-row">
+  <td class="rk">#1</td>
+  <td class="stock"><b>VOW3.DE</b><span>Volkswagen Group</span></td>
+  <td class="sigs"><span class='pill sig-pc'>Kurs ↑ SMA 10/20</span><span class='pill sig-smi'>SMI ↑</span><span class='pill sig-sc'>Selling Climax</span></td>
+  <td class="num">68,60</td>
+  <td class="num">64,28</td>
+  <td class="num">83,76</td>
+  <td class="num up">+22,1 %</td>
+  <td class="num down">−6,3 %</td>
+  <td class="num up"><b>3,5</b></td>
+  <td class="num down"><b>10</b></td>
+  <td class="num down">−30,3 %</td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">#2</td>
+  <td class="stock"><b>PAH3.DE</b><span>Porsche SE</span></td>
+  <td class="sigs"><span class='pill sig-smi'>SMI ↑</span><span class='pill sig-sc'>Selling Climax</span></td>
+  <td class="num">24,28</td>
+  <td class="num">22,89</td>
+  <td class="num">30,07</td>
+  <td class="num up">+23,8 %</td>
+  <td class="num down">−5,7 %</td>
+  <td class="num up"><b>4,2</b></td>
+  <td class="num down"><b>8</b></td>
+  <td class="num down">−34,6 %</td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">#3</td>
+  <td class="stock"><b>MBG.DE</b><span>Mercedes-Benz Group</span></td>
+  <td class="sigs"><span class='pill sig-sc'>Selling Climax</span></td>
+  <td class="num">38,95</td>
+  <td class="num">36,89</td>
+  <td class="num">48,63</td>
+  <td class="num up">+24,9 %</td>
+  <td class="num down">−5,3 %</td>
+  <td class="num up"><b>4,7</b></td>
+  <td class="num down"><b>5</b></td>
+  <td class="num down">−33,0 %</td>
+</tr>
+<tr class="">
+  <td class="rk">#4</td>
+  <td class="stock"><b>BMW.DE</b><span>BMW</span></td>
+  <td class="sigs"><span class='pill sig-pc'>Kurs ↑ SMA 10/20</span></td>
+  <td class="num">58,66</td>
+  <td class="num">55,47</td>
+  <td class="num">64,46</td>
+  <td class="num up">+9,9 %</td>
+  <td class="num down">−5,4 %</td>
+  <td class="num "><b>1,8</b></td>
+  <td class="num down"><b>15</b></td>
+  <td class="num down">−33,4 %</td>
+</tr>
+<tr class="">
+  <td class="rk">#5</td>
+  <td class="stock"><b>RHM.DE</b><span>Rheinmetall</span></td>
+  <td class="sigs"></td>
+  <td class="num">791,10</td>
+  <td class="num">712,76</td>
+  <td class="num">1.100,00</td>
+  <td class="num up">+39,0 %</td>
+  <td class="num down">−9,9 %</td>
+  <td class="num up"><b>3,9</b></td>
+  <td class="num down"><b>3</b></td>
+  <td class="num down">−46,6 %</td>
+</tr>
+<tr class="">
+  <td class="rk">#6</td>
+  <td class="stock"><b>VNA.DE</b><span>Vonovia</span></td>
+  <td class="sigs"></td>
+  <td class="num">17,79</td>
+  <td class="num">16,93</td>
+  <td class="num">19,34</td>
+  <td class="num up">+8,7 %</td>
+  <td class="num down">−4,8 %</td>
+  <td class="num "><b>1,8</b></td>
+  <td class="num down"><b>13</b></td>
+  <td class="num down">−31,9 %</td>
+</tr>
+<tr class="">
+  <td class="rk">#7</td>
+  <td class="stock"><b>DTE.DE</b><span>Deutsche Telekom</span></td>
+  <td class="sigs"></td>
+  <td class="num">27,32</td>
+  <td class="num">26,22</td>
+  <td class="num">29,15</td>
+  <td class="num up">+6,7 %</td>
+  <td class="num down">−4,0 %</td>
+  <td class="num "><b>1,7</b></td>
+  <td class="num down"><b>25</b></td>
+  <td class="num down">−1,6 %</td>
+</tr>
+<tr class="">
+  <td class="rk">#8</td>
+  <td class="stock"><b>HEI.DE</b><span>Heidelberg Materials</span></td>
+  <td class="sigs"></td>
+  <td class="num">187,05</td>
+  <td class="num">177,40</td>
+  <td class="num">201,53 <span class='muted' title='Nahe am 3-Monats-Hoch: Ziel = Schluss + 3 × ATR'>ATR</span></td>
+  <td class="num up">+7,7 %</td>
+  <td class="num down">−5,2 %</td>
+  <td class="num "><b>1,5</b></td>
+  <td class="num "><b>48</b></td>
+  <td class="num down">−15,5 %</td>
+</tr>
+<tr class="">
+  <td class="rk">#9</td>
+  <td class="stock"><b>DTG.DE</b><span>Daimler Truck</span></td>
+  <td class="sigs"><span class='pill sig-pc'>Kurs ↑ SMA 10/20</span></td>
+  <td class="num">43,00</td>
+  <td class="num">40,81</td>
+  <td class="num">46,43</td>
+  <td class="num up">+8,0 %</td>
+  <td class="num down">−5,1 %</td>
+  <td class="num "><b>1,6</b></td>
+  <td class="num "><b>35</b></td>
+  <td class="num up">+17,9 %</td>
+</tr>
+<tr class="">
+  <td class="rk">#10</td>
+  <td class="stock"><b>BEI.DE</b><span>Beiersdorf</span></td>
+  <td class="sigs"></td>
+  <td class="num">82,74</td>
+  <td class="num">79,27</td>
+  <td class="num">87,94 <span class='muted' title='Nahe am 3-Monats-Hoch: Ziel = Schluss + 3 × ATR'>ATR</span></td>
+  <td class="num up">+6,3 %</td>
+  <td class="num down">−4,2 %</td>
+  <td class="num "><b>1,5</b></td>
+  <td class="num "><b>52</b></td>
+  <td class="num down">−10,7 %</td>
+</tr></tbody></table></div>
+    <p class="muted footnote-in">Stopp = Schluss − 2 × ATR(14). Ziel = nächster Widerstand,
+    das höchste Hoch der letzten 3 Monate; liegt es näher als 3 × ATR, gilt Schluss +
+    3 × ATR („ATR“). CRV grün ab 2, rot unter 1. RS-Rating: gewichtete Performance über
+    3/6/9/12 Monate als Rang 1–99 im DAX. Der DAX selbst: +6,7 % in 12 Monaten.</p>
+  </div>
+</div>
+</section>
+</div><div class="tab-panel" id="highlights" role="tabpanel">
+<section>
+  <div class="section-head">
+    <h2>Highlights · Top 10 je Index</h2>
+    <p class="muted">Die Aktien aus S&amp;P 500 und DAX, die die übrigen Reiter gemeinsam anführen. Jeder Index wird
+    für sich bewertet. Der Score ist der
+    gewichtete Durchschnitt aus sieben Bausteinen mit je 0–100 Punkten; SMI und Selling Climax zählen doppelt:
+    Wochentrend und RSI als Rangplatz unter allen Aktien des Index, Platzgewinn im RSI gegenüber der Vorwoche
+    ebenso, MA-Kreuzung 100 (frische Kreuzung) / 50 (SMA 10 über SMA 21) / 0, SMI 0 (≥ 0) bis 100
+    (≤ -40) je Zeitebene, gemittelt über Woche und Monat, CRV als Rangplatz (Reiter Chance/Risiko),
+    Selling Climax 100 / 0.
+    Fährst du mit der Maus über den Score, siehst du die Einzelpunkte. Spalte „SMI W / M“: ↗ = dreht hoch,
+    rot = oversold, grün = overbought. Die Etiketten „Kurs ↑ SMA 10/20“ und „SMI oversold ↑“ sind Information.
+</p>
+  </div>
+  
+<div class="card climax-card">
+  <div class="card-head">
+    <h3>S&amp;P 500 · Top 10</h3>
+    <span class="muted">502 Aktien bewertet</span>
+  </div>
+  <div class="table-scroll"><table class="climax-table hl-table"><thead><tr><th>#</th><th>Aktie</th><th class="num" title="Gesamtwert 0–100">Score</th>
+<th class="num">Wochentrend</th><th title="Moving Average Crossing: SMA 10 / SMA 21">MA-Crossing</th>
+<th class="num">RSI-Position</th><th class="num" title="RSI-Plätze gegenüber Vorwoche">RSI-Plätze ±</th>
+<th class="num" title="Stochastic Momentum Index Wochenkerzen / Monatskerzen; ↗ = Wochen-SMI dreht hoch">SMI W / M</th>
+<th class="num" title="Chance-Risiko-Verhältnis (Reiter Chance/Risiko)">CRV</th></tr></thead><tbody>
+<tr class="sc-row">
+  <td class="rk">1</td>
+  <td class="stock"><b>EXE <span class='pill sc'>Selling Climax</span></b><span>Expand Energy</span></td>
+  <td class="num score" title="Punkte: Wochentrend 77 · MA-Kreuzung 0 · RSI-Position 44 · RSI-Plätze 98 · SMI 100 · CRV 76 · Selling Climax 100"><span class="bar" style="--v:77.3%"></span>77</td>
+  <td class="num up">+7,6 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span> <span class='pill pc'>Kurs ↑ SMA 10/20</span></td>
+  <td class="num">Platz 282 <span class='muted'>· 51,9</span></td>
+  <td class="num"><span class='mv up' title='170 Plätze gestiegen'>▲170</span></td>
+  <td class="num"><span class='muted' title='Wochen-SMI unter Signallinie: fallend'>↘</span> <span class='down'>-44</span> <span class='muted'>/</span> <span class='down'>-63</span></td>
+  <td class="num up"><b>2,5</b></td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">2</td>
+  <td class="stock"><b>IP <span class='pill sc'>Selling Climax</span></b><span>International Paper</span></td>
+  <td class="num score" title="Punkte: Wochentrend 96 · MA-Kreuzung 0 · RSI-Position 54 · RSI-Plätze 99 · SMI 76 · CRV 58 · Selling Climax 100"><span class="bar" style="--v:73.3%"></span>73</td>
+  <td class="num up">+12,9 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span></td>
+  <td class="num">Platz 233 <span class='muted'>· 54,6</span></td>
+  <td class="num"><span class='mv up' title='195 Plätze gestiegen'>▲195</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class=''>-23</span> <span class='muted'>/</span> <span class=''>-38</span></td>
+  <td class="num "><b>1,6</b></td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">3</td>
+  <td class="stock"><b>MAA <span class='pill sc'>Selling Climax</span> <span class='pill smi'>SMI oversold ↑</span></b><span>Mid-America Apartment Communities</span></td>
+  <td class="num score" title="Punkte: Wochentrend 38 · MA-Kreuzung 0 · RSI-Position 40 · RSI-Plätze 82 · SMI 100 · CRV 77 · Selling Climax 100"><span class="bar" style="--v:70.8%"></span>71</td>
+  <td class="num up">+4,1 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span></td>
+  <td class="num">Platz 302 <span class='muted'>· 50,9</span></td>
+  <td class="num"><span class='mv up' title='65 Plätze gestiegen'>▲65</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class='down'>-54</span> <span class='muted'>/</span> <span class='down'>-60</span></td>
+  <td class="num up"><b>2,6</b></td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">4</td>
+  <td class="stock"><b>CMI <span class='pill sc'>Selling Climax</span> <span class='pill smi'>SMI oversold ↑</span></b><span>Cummins</span></td>
+  <td class="num score" title="Punkte: Wochentrend 70 · MA-Kreuzung 0 · RSI-Position 6 · RSI-Plätze 65 · SMI 100 · CRV 94 · Selling Climax 100"><span class="bar" style="--v:70.6%"></span>71</td>
+  <td class="num up">+6,8 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span></td>
+  <td class="num">Platz 472 <span class='muted'>· 39,1</span></td>
+  <td class="num"><span class='mv up' title='27 Plätze gestiegen'>▲27</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class='down'>-81</span> <span class='muted'>/</span> <span class='down'>-44</span></td>
+  <td class="num up"><b>4,1</b></td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">5</td>
+  <td class="stock"><b>NVR <span class='pill sc'>Selling Climax</span></b><span>NVR, Inc.</span></td>
+  <td class="num score" title="Punkte: Wochentrend 91 · MA-Kreuzung 0 · RSI-Position 53 · RSI-Plätze 95 · SMI 84 · CRV 16 · Selling Climax 100"><span class="bar" style="--v:69.3%"></span>69</td>
+  <td class="num up">+10,4 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span></td>
+  <td class="num">Platz 237 <span class='muted'>· 54,4</span></td>
+  <td class="num"><span class='mv up' title='123 Plätze gestiegen'>▲123</span></td>
+  <td class="num"><span class='muted' title='Wochen-SMI unter Signallinie: fallend'>↘</span> <span class=''>-27</span> <span class='muted'>/</span> <span class='down'>-53</span></td>
+  <td class="num "><b>1,5</b></td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">6</td>
+  <td class="stock"><b>CPT <span class='pill sc'>Selling Climax</span></b><span>Camden Property Trust</span></td>
+  <td class="num score" title="Punkte: Wochentrend 27 · MA-Kreuzung 0 · RSI-Position 35 · RSI-Plätze 60 · SMI 100 · CRV 64 · Selling Climax 100"><span class="bar" style="--v:65.2%"></span>65</td>
+  <td class="num up">+3,3 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span></td>
+  <td class="num">Platz 325 <span class='muted'>· 49,8</span></td>
+  <td class="num"><span class='mv up' title='14 Plätze gestiegen'>▲14</span></td>
+  <td class="num"><span class='muted' title='Wochen-SMI unter Signallinie: fallend'>↘</span> <span class='down'>-47</span> <span class='muted'>/</span> <span class='down'>-49</span></td>
+  <td class="num "><b>1,8</b></td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">7</td>
+  <td class="stock"><b>BKNG <span class='pill sc'>Selling Climax</span> <span class='pill smi'>SMI oversold ↑</span></b><span>Booking Holdings</span></td>
+  <td class="num score" title="Punkte: Wochentrend 33 · MA-Kreuzung 0 · RSI-Position 17 · RSI-Plätze 24 · SMI 100 · CRV 96 · Selling Climax 100"><span class="bar" style="--v:63.3%"></span>63</td>
+  <td class="num up">+3,8 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span></td>
+  <td class="num">Platz 418 <span class='muted'>· 43,3</span></td>
+  <td class="num"><span class='mv down' title='46 Plätze gefallen'>▼46</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class='down'>-69</span> <span class='muted'>/</span> <span class='down'>-55</span></td>
+  <td class="num up"><b>4,6</b></td>
+</tr>
+<tr class="">
+  <td class="rk">8</td>
+  <td class="stock"><b>PCAR</b><span>Paccar</span></td>
+  <td class="num score" title="Punkte: Wochentrend 77 · MA-Kreuzung 50 · RSI-Position 69 · RSI-Plätze 96 · SMI 89 · CRV 80 · Selling Climax 0"><span class="bar" style="--v:61.0%"></span>61</td>
+  <td class="num up">+7,6 %</td>
+  <td><span class='muted'>SMA 10 über 21</span> <span class='pill pc'>Kurs ↑ SMA 10/20</span></td>
+  <td class="num">Platz 156 <span class='muted'>· 59,2</span></td>
+  <td class="num"><span class='mv up' title='146 Plätze gestiegen'>▲146</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class='down'>-58</span> <span class='muted'>/</span> <span class=''>-31</span></td>
+  <td class="num up"><b>2,7</b></td>
+</tr>
+<tr class="">
+  <td class="rk">9</td>
+  <td class="stock"><b>MGM</b><span>MGM Resorts</span></td>
+  <td class="num score" title="Punkte: Wochentrend 86 · MA-Kreuzung 50 · RSI-Position 92 · RSI-Plätze 86 · SMI 70 · CRV 87 · Selling Climax 0"><span class="bar" style="--v:60.1%"></span>60</td>
+  <td class="num up">+9,1 %</td>
+  <td><span class='muted'>SMA 10 über 21</span></td>
+  <td class="num">Platz 40 <span class='muted'>· 66,7</span></td>
+  <td class="num"><span class='mv up' title='76 Plätze gestiegen'>▲76</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class=''>-19</span> <span class='muted'>/</span> <span class=''>-37</span></td>
+  <td class="num up"><b>3,3</b></td>
+</tr>
+<tr class="">
+  <td class="rk">10</td>
+  <td class="stock"><b>AXON</b><span>Axon Enterprise</span></td>
+  <td class="num score" title="Punkte: Wochentrend 100 · MA-Kreuzung 0 · RSI-Position 49 · RSI-Plätze 99 · SMI 98 · CRV 96 · Selling Climax 0"><span class="bar" style="--v:60.0%"></span>60</td>
+  <td class="num up">+24,8 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span></td>
+  <td class="num">Platz 259 <span class='muted'>· 53,4</span></td>
+  <td class="num"><span class='mv up' title='217 Plätze gestiegen'>▲217</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class='down'>-72</span> <span class='muted'>/</span> <span class=''>-38</span></td>
+  <td class="num up"><b>4,8</b></td>
+</tr></tbody></table></div>
+  <p class="muted footnote-in"><b>Selling Climax im S&amp;P 500:</b> EXE, IP, MAA, CMI, NVR, CPT, BKNG</p>
+</div>
+<div class="card climax-card">
+  <div class="card-head">
+    <h3>DAX · Top 10</h3>
+    <span class="muted">40 Aktien bewertet</span>
+  </div>
+  <div class="table-scroll"><table class="climax-table hl-table"><thead><tr><th>#</th><th>Aktie</th><th class="num" title="Gesamtwert 0–100">Score</th>
+<th class="num">Wochentrend</th><th title="Moving Average Crossing: SMA 10 / SMA 21">MA-Crossing</th>
+<th class="num">RSI-Position</th><th class="num" title="RSI-Plätze gegenüber Vorwoche">RSI-Plätze ±</th>
+<th class="num" title="Stochastic Momentum Index Wochenkerzen / Monatskerzen; ↗ = Wochen-SMI dreht hoch">SMI W / M</th>
+<th class="num" title="Chance-Risiko-Verhältnis (Reiter Chance/Risiko)">CRV</th></tr></thead><tbody>
+<tr class="sc-row">
+  <td class="rk">1</td>
+  <td class="stock"><b>VOW3.DE <span class='pill sc'>Selling Climax</span> <span class='pill smi'>SMI oversold ↑</span></b><span>Volkswagen Group</span></td>
+  <td class="num score" title="Punkte: Wochentrend 95 · MA-Kreuzung 0 · RSI-Position 50 · RSI-Plätze 98 · SMI 100 · CRV 88 · Selling Climax 100"><span class="bar" style="--v:81.1%"></span>81</td>
+  <td class="num up">+9,5 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span> <span class='pill pc'>Kurs ↑ SMA 10/20</span></td>
+  <td class="num">Platz 21 <span class='muted'>· 53,2</span></td>
+  <td class="num"><span class='mv up' title='17 Plätze gestiegen'>▲17</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class='down'>-64</span> <span class='muted'>/</span> <span class='down'>-76</span></td>
+  <td class="num up"><b>3,5</b></td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">2</td>
+  <td class="stock"><b>PAH3.DE <span class='pill sc'>Selling Climax</span> <span class='pill smi'>SMI oversold ↑</span></b><span>Porsche SE</span></td>
+  <td class="num score" title="Punkte: Wochentrend 92 · MA-Kreuzung 0 · RSI-Position 38 · RSI-Plätze 95 · SMI 100 · CRV 95 · Selling Climax 100"><span class="bar" style="--v:80.0%"></span>80</td>
+  <td class="num up">+9,0 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span></td>
+  <td class="num">Platz 26 <span class='muted'>· 49,3</span></td>
+  <td class="num"><span class='mv up' title='13 Plätze gestiegen'>▲13</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class='down'>-66</span> <span class='muted'>/</span> <span class='down'>-79</span></td>
+  <td class="num up"><b>4,2</b></td>
+</tr>
+<tr class="sc-row">
+  <td class="rk">3</td>
+  <td class="stock"><b>MBG.DE <span class='pill sc'>Selling Climax</span></b><span>Mercedes-Benz Group</span></td>
+  <td class="num score" title="Punkte: Wochentrend 62 · MA-Kreuzung 0 · RSI-Position 20 · RSI-Plätze 61 · SMI 100 · CRV 100 · Selling Climax 100"><span class="bar" style="--v:71.5%"></span>72</td>
+  <td class="num up">+3,5 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span></td>
+  <td class="num">Platz 33 <span class='muted'>· 44,0</span></td>
+  <td class="num"><span class='mv up' title='1 Plätze gestiegen'>▲1</span></td>
+  <td class="num"><span class='muted' title='Wochen-SMI unter Signallinie: fallend'>↘</span> <span class='down'>-68</span> <span class='muted'>/</span> <span class='down'>-79</span></td>
+  <td class="num up"><b>4,7</b></td>
+</tr>
+<tr class="">
+  <td class="rk">4</td>
+  <td class="stock"><b>BMW.DE</b><span>BMW</span></td>
+  <td class="num score" title="Punkte: Wochentrend 98 · MA-Kreuzung 0 · RSI-Position 80 · RSI-Plätze 100 · SMI 73 · CRV 65 · Selling Climax 0"><span class="bar" style="--v:54.2%"></span>54</td>
+  <td class="num up">+9,7 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span> <span class='pill pc'>Kurs ↑ SMA 10/20</span></td>
+  <td class="num">Platz 9 <span class='muted'>· 58,5</span></td>
+  <td class="num"><span class='mv up' title='24 Plätze gestiegen'>▲24</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class=''>-18</span> <span class='muted'>/</span> <span class='down'>-76</span></td>
+  <td class="num "><b>1,8</b></td>
+</tr>
+<tr class="">
+  <td class="rk">5</td>
+  <td class="stock"><b>RHM.DE</b><span>Rheinmetall</span></td>
+  <td class="num score" title="Punkte: Wochentrend 100 · MA-Kreuzung 0 · RSI-Position 15 · RSI-Plätze 80 · SMI 100 · CRV 92 · Selling Climax 0"><span class="bar" style="--v:54.2%"></span>54</td>
+  <td class="num up">+14,1 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span></td>
+  <td class="num">Platz 35 <span class='muted'>· 42,8</span></td>
+  <td class="num"><span class='mv up' title='5 Plätze gestiegen'>▲5</span></td>
+  <td class="num"><span class='muted' title='Wochen-SMI unter Signallinie: fallend'>↘</span> <span class='down'>-72</span> <span class='muted'>/</span> <span class='down'>-78</span></td>
+  <td class="num up"><b>3,9</b></td>
+</tr>
+<tr class="">
+  <td class="rk">6</td>
+  <td class="stock"><b>VNA.DE</b><span>Vonovia</span></td>
+  <td class="num score" title="Punkte: Wochentrend 75 · MA-Kreuzung 50 · RSI-Position 92 · RSI-Plätze 89 · SMI 58 · CRV 62 · Selling Climax 0"><span class="bar" style="--v:53.8%"></span>54</td>
+  <td class="num up">+5,3 %</td>
+  <td><span class='muted'>SMA 10 über 21</span></td>
+  <td class="num">Platz 4 <span class='muted'>· 66,6</span></td>
+  <td class="num"><span class='mv up' title='7 Plätze gestiegen'>▲7</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class=''>-6</span> <span class='muted'>/</span> <span class='down'>-80</span></td>
+  <td class="num "><b>1,8</b></td>
+</tr>
+<tr class="">
+  <td class="rk">7</td>
+  <td class="stock"><b>DTE.DE</b><span>Deutsche Telekom</span></td>
+  <td class="num score" title="Punkte: Wochentrend 65 · MA-Kreuzung 50 · RSI-Position 85 · RSI-Plätze 75 · SMI 62 · CRV 55 · Selling Climax 0"><span class="bar" style="--v:50.4%"></span>50</td>
+  <td class="num up">+3,7 %</td>
+  <td><span class='muted'>SMA 10 über 21</span></td>
+  <td class="num">Platz 7 <span class='muted'>· 60,6</span></td>
+  <td class="num"><span class='mv up' title='3 Plätze gestiegen'>▲3</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class=''>-10</span> <span class='muted'>/</span> <span class='down'>-41</span></td>
+  <td class="num "><b>1,7</b></td>
+</tr>
+<tr class="">
+  <td class="rk">8</td>
+  <td class="stock"><b>HEI.DE</b><span>Heidelberg Materials</span></td>
+  <td class="num score" title="Punkte: Wochentrend 90 · MA-Kreuzung 50 · RSI-Position 100 · RSI-Plätze 61 · SMI 50 · CRV 29 · Selling Climax 0"><span class="bar" style="--v:47.8%"></span>48</td>
+  <td class="num up">+7,8 %</td>
+  <td><span class='muted'>SMA 10 über 21</span></td>
+  <td class="num">Platz 1 <span class='muted'>· 74,1</span></td>
+  <td class="num"><span class='mv up' title='1 Plätze gestiegen'>▲1</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class='up'>57</span> <span class='muted'>/</span> <span class='down'>-59</span></td>
+  <td class="num "><b>1,5</b></td>
+</tr>
+<tr class="">
+  <td class="rk">9</td>
+  <td class="stock"><b>DTG.DE</b><span>Daimler Truck</span></td>
+  <td class="num score" title="Punkte: Wochentrend 82 · MA-Kreuzung 50 · RSI-Position 78 · RSI-Plätze 92 · SMI 19 · CRV 48 · Selling Climax 0"><span class="bar" style="--v:43.2%"></span>43</td>
+  <td class="num up">+6,1 %</td>
+  <td><span class='muted'>SMA 10 über 21</span> <span class='pill pc'>Kurs ↑ SMA 10/20</span></td>
+  <td class="num">Platz 10 <span class='muted'>· 58,3</span></td>
+  <td class="num"><span class='mv up' title='10 Plätze gestiegen'>▲10</span></td>
+  <td class="num"><span class='up' title='Wochen-SMI über Signallinie: dreht hoch'>↗</span> <span class=''>-15</span> <span class='muted'>/</span> <span class=''>6</span></td>
+  <td class="num "><b>1,6</b></td>
+</tr>
+<tr class="">
+  <td class="rk">10</td>
+  <td class="stock"><b>BEI.DE</b><span>Beiersdorf</span></td>
+  <td class="num score" title="Punkte: Wochentrend 70 · MA-Kreuzung 0 · RSI-Position 52 · RSI-Plätze 89 · SMI 50 · CRV 5 · Selling Climax 0"><span class="bar" style="--v:35.1%"></span>35</td>
+  <td class="num up">+4,5 %</td>
+  <td><span class='muted'>SMA 10 unter 21</span></td>
+  <td class="num">Platz 20 <span class='muted'>· 53,4</span></td>
+  <td class="num"><span class='mv up' title='7 Plätze gestiegen'>▲7</span></td>
+  <td class="num"><span class='muted' title='Wochen-SMI unter Signallinie: fallend'>↘</span> <span class=''>33</span> <span class='muted'>/</span> <span class='down'>-40</span></td>
+  <td class="num "><b>1,5</b></td>
+</tr></tbody></table></div>
+  <p class="muted footnote-in"><b>Selling Climax im DAX:</b> VOW3.DE, PAH3.DE, MBG.DE</p>
+</div>
+</section>
+</div>
+
+  <footer>
+    <details>
+      <summary>Methodik</summary>
+      <p><b>RSI:</b> Relative-Stärke-Index nach Wilder über 14 Handelstage auf Basis bereinigter Schlusskurse.
+      Je Index werden alle Mitglieder nach RSI sortiert. Die Platzveränderung vergleicht mit der vollständigen
+      Rangliste zum Schluss der Vorwoche. „neu“ bedeutet, dass die Aktie in der Vorwoche keinen Rang hatte.
+      Grundlage ist die aktuelle Indexzusammensetzung laut Wikipedia für S&amp;P 500, Nasdaq 100, Dow Jones und
+      DAX. DAX-Aktien laufen mit ihren Xetra-Kursen in Euro und den Xetra-Handelstagen.<br>
+      <b>Selling Climax:</b> Eine Aktie erscheint, wenn ihr Tagestief an einem Handelstag der Woche unter dem
+      tiefsten Tagestief der vorangegangenen 252 Handelstage liegt und ihr Schlusskurs am letzten Handelstag der
+      Woche über dem Eröffnungskurs am ersten Handelstag der Woche liegt. Aktien mit weniger als 240 Handelstagen
+      Historie (Neuemissionen) zählen nicht. „Volumen“ ist das Handelsvolumen am Tag des Tiefs geteilt durch den
+      Durchschnitt der 50 Tage davor. „seit Tief“ zeigt die Erholung vom Tief bis zum Wochenschluss.<br>
+      <b>Moving Average:</b> Einfache gleitende Durchschnitte der Schlusskurse über 10 und 21 Handelstage. Eine
+      Kreuzung liegt vor, wenn SMA 10 an einem Tag der Woche über SMA 21 schließt und am Vortag nicht darüber lag.
+      Kurs-Durchbruch: Schlusskurs am Vortag unter (oder auf) SMA 10 und SMA 20, am Tag selbst über beiden.<br>
+      <b>Stochastic Momentum Index:</b> Berechnung wie im TradingView-Indikator „Stochastic momentum index“ mit
+      %K 10, %D 3, EMA 3 auf Monats- und Wochenkerzen aus splitbereinigten Tagesdaten. Oversold heißt SMI unter −40. Gelistet werden
+      nur Aktien, deren Wochen-SMI über seiner Signallinie (EMA 3) liegt, die also hoch drehen.<br>
+      <b>Chance/Risiko:</b> Stopp = Schluss − 2 × ATR(14), Ziel = höchstes Hoch der letzten 3 Monate (bei weniger
+      als 3 × ATR Abstand: Schluss + 3 × ATR), CRV = Chance ÷ Risiko. RS-Rating = 40 % Performance 3 Monate + je 20 % 6, 9 und 12 Monate,
+      als Rang 1–99 im eigenen Index. Gezeigt werden die Aktien aus den Highlights. Backtest: Kauf zum Schluss am Signaltag, Verkauf über einen
+      Trailing Stop 10 % unter dem höchsten Schluss seit Kauf, spätestens nach 30 Handelstagen; für jedes historische Signal in den letzten 5 Jahren, verglichen mit jeder Aktie in jeder Woche und mit dem
+      eigenen Index (S&amp;P 500 bzw. DAX). Das SMI-Signal nutzt im Backtest den Monats-SMI des letzten abgeschlossenen Monats.<br>
+      <b>Highlights:</b> Je Index (S&amp;P 500, DAX) getrennt: gewichteter Durchschnitt aus sieben Bausteinen von je 0–100 Punkten; SMI und Selling
+      Climax zählen doppelt, die übrigen einfach.
+      Wochentrend, RSI und RSI-Platzgewinn fließen als Perzentil-Rang im eigenen Index ein. Die MA-Kreuzung bringt
+      100 Punkte (frische Kreuzung), 50 (SMA 10 über SMA 21) oder 0. Beim SMI gibt es je Zeitebene linear 0 Punkte
+      bei SMI ≥ 0 bis 100 bei SMI ≤ −40, gemittelt über Woche und Monat. Das CRV fließt als Perzentil-Rang ein,
+      Selling Climax mit 100 oder 0 Punkten.</p>
+    </details>
+    Datenquelle: Yahoo Finance (^GSPC) · erstellt am 28.11.2026 16:53 (Berlin) · Keine Anlageberatung.
+  </footer>
+</div>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".tab-panel"));
+  if (!panels.length) return;
+  function show(id) {
+    if (!panels.some(function (p) { return p.id === id; })) id = panels[0].id;
+    panels.forEach(function (p) { p.hidden = p.id !== id; });
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.hash === "#" + id ? "true" : "false"); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function (e) {
+      e.preventDefault();
+      history.replaceState(null, "", t.hash);
+      show(t.hash.slice(1));
+    });
+  });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
